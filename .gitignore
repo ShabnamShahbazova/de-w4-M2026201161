@@ -1,0 +1,23 @@
+# data (bronze / silver / gold / DuckDB) — API-dən yenidən qurulur, repoya düşmür
+data/
+*.duckdb
+*.duckdb.wal
+
+# mühit və sirlər
+.venv/
+venv/
+.env
+*.env
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# Airflow (lokal) — repoya yalnız dags/ faylı düşür
+airflow.cfg
+airflow.db
+airflow-webserver.pid
+standalone_admin_password.txt
+logs/airflow/

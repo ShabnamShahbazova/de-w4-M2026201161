@@ -1,0 +1,6 @@
+# Həftə 4 — pipeline (Windows / WSL, Python 3.12)
+requests>=2.32
+duckdb>=2.0
+pandas>=2.2
+pyarrow>=17
+tenacity>=9.0   # yalnız tenacity müqayisəsi üçün (src/tenacity_demo.py)
