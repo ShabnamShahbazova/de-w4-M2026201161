@@ -1,11 +1,11 @@
 === Həftə tapşırığı — addım: 11_airflow_status ===
 student : Şəbnəm Şahbazova  |  ID: 2026201161  |  qrup: 656TR1
-whoami  : enleul001\amin
+whoami  : desktop\sebnem
 date    : 2026-12-17 09:35:11 +04:00
 os      : nt  python: 3.12.10
 ------------------------------------------------------------------------------
 # Airflow (WSL): week4_2026201161 — 7 backfill run, 21 task, hamısı success
-PS> wsl -d Ubuntu -e bash "/mnt/c/Users/Amin/AppData/Local/Temp/opencode/w4/wsl_status_shot.sh"
+PS> wsl -d Ubuntu -e bash "/mnt/c/Users/sebnem/AppData/Local/Temp/opencode/w4/wsl_status_shot.sh"
 === Airflow 3.4.1 — WSL Ubuntu — DAG: week4_2026201161 ===
 DAG week4_2026201161 | is_paused=0
 RUNLAR (logical_date | state | run_type | run_id):
