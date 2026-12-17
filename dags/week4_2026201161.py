@@ -8,6 +8,9 @@ Pipeline: extract → transform → load (TaskFlow API).
   HTTP səviyyəsində retry/backoff extract() içindədir (429/503, Retry-After).
 - `catchup=False`: scheduler köhnə günləri avtomatik işə salmır; keçmiş dövr üçün
   `airflow backfill create` istifadə olunur (idempotent olduğu üçün təhlükəsizdir).
+- `end_date=2026-11-08`: DAG-ın planlaşdırma pəncərəsi tapşırıqdakı dövrlə
+  (2026-11-01 – 2026-11-07) məhdudlaşdırılır; ona görə cari tarix (2026-12-16)
+  üçün əlavə planlı run yaranmır və backfill dəqiq 7 günü əhatə edir.
 
 Backfill nümunəsi:
     airflow backfill create --dag-id week4_2026201161 \
@@ -34,12 +37,14 @@ from transform import transform_day  # noqa: E402
 
 DAG_ID_VALUE = "week4_2026201161"
 START_DATE = datetime(2026, 11, 1, tzinfo=timezone.utc)
+END_DATE = datetime(2026, 11, 8, tzinfo=timezone.utc)
 
 
 @dag(
     dag_id=DAG_ID_VALUE,
     schedule="@daily",
     start_date=START_DATE,
+    end_date=END_DATE,
     catchup=False,
     max_active_runs=1,
     default_args={
