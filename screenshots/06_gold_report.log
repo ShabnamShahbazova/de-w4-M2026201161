@@ -1,6 +1,6 @@
 === Həftə tapşırığı — addım: 06_gold_report ===
 student : Şəbnəm Şahbazova  |  ID: 2026201161  |  qrup: 656TR1
-whoami  : enleul001\amin
+whoami  : desktop\sebnem
 date    : 2026-12-17 09:34:10 +04:00
 os      : nt  python: 3.12.10
 ------------------------------------------------------------------------------
@@ -45,4 +45,4 @@ Sensorlar üzrə cəm (bütün günlər):
   S74-3    Quba      orta  11.73 °C · maks  58.4 · saat >35: 33
   S74-1    Quba      orta  12.45 °C · maks  58.2 · saat >35: 32
   S74-2    Quba      orta  12.25 °C · maks  56.4 · saat >35: 31
-Yazıldı: C:\Users\Amin\Documents\Default Project\de-w4-M2026201161\out\gold_sensor_daily.csv , C:\Users\Amin\Documents\Default Project\de-w4-M2026201161\out\gold_summary.json
+Yazıldı: C:\Users\sebnem\Documents\Default Project\de-w4-M2026201161\out\gold_sensor_daily.csv , C:\Users\sebnem\Documents\Default Project\de-w4-M2026201161\out\gold_summary.json
