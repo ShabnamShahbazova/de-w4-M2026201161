@@ -251,8 +251,10 @@ def iter_pages(
 ) -> Iterator[tuple[int, dict[str, Any], bytes]]:
     """Bütün səhifələri generatorla oxuyur.
 
-    API `items` siyahısı qaytarır; `len(items) < per_page` olan səhifə sonuncudur
-    (mock API-də 6 dolu səhifədən sonra 7-ci boş səhifə gəlir).
+    API `items` siyahısı qaytarır; `len(items) < per_page` olan səhifə sonuncudur.
+    Bizim ID-də gün 96 sətirdir: 20+20+20+20+16 → 5 səhifə, boş səhifə sorğusu
+    olmur. `per_page`-ə tam bölünən günlərdə isə növbəti boş səhifə son səhifə
+    sayılır (`test_extract_requests_empty_last_page_when_full_multiple`).
     """
     page = 1
     while True:

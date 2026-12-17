@@ -4,3 +4,4 @@ duckdb>=2.0
 pandas>=2.2
 pyarrow>=17
 tenacity>=9.0   # yalnız tenacity müqayisəsi üçün (src/tenacity_demo.py)
+pytest>=8       # testlər üçün (tests/test_pipeline.py)
