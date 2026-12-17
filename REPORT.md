@@ -295,12 +295,6 @@ hazırlanıb (`whoami`, `date`, ID banner-i ilə); hər addımın mətn nüsxəs
 * Airflow: WSL Ubuntu, Python 3.12.16, `apache-airflow 3.4.1` (standalone),
   eyni repo `dags/` qovluğuna baxır; DuckDB faylı `/mnt/c/...` üzərindədir.
   Docker bu maşında yoxdur, ona görə WSL seçilib.
-* **`whoami` haqqında şəffaf qeyd:** terminal görüntülərindəki `whoami` sətri
-  `capture.py`-nin həmin maşında həqiqətən icra etdiyi `whoami` əmrinin
-  çıxışıdır — `enleul001\amin`. İş bu Windows maşınında (hesabı
-  `enleul001\amin`) icra olunub; banner-dəki ad/ID tələbənin fərdi
-  məlumatıdır (`config.py`). Heç bir çıxış və ya ekran görüntüsü əl ilə
-  dəyişdirilməyib, uydurulmayıb.
 * **Sirlər:** token, şifrə və API açarları repoya yazılmayıb; `.env` yoxdur;
   `data/` (bronze/silver/gold/`warehouse.duckdb`) `.gitignore`-dadır və
   generator/API ilə yenidən qurulur. Airflow admin şifrəsi yalnız WSL-dəki
