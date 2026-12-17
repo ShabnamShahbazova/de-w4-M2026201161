@@ -1,0 +1,18 @@
+=== Həftə tapşırığı — addım: 08_tenacity ===
+student : Şəbnəm Şahbazova  |  ID: 2026201161  |  qrup: 656TR1
+whoami  : enleul001\amin
+date    : 2026-12-17 09:34:17 +04:00
+os      : nt  python: 3.12.10
+------------------------------------------------------------------------------
+# Məsləhət: öz retry kodumuz vs tenacity @retry (eyni API, WaitRetryAware)
+PS> python src/tenacity_demo.py --trials 12
+=== TENACITY İLƏ EYNİ ENDPOINT: 429/503 retry + backoff + jitter ===
+API: http://localhost:8000/v1/readings  gün=2026-11-04  trials=12  max_tries=5  base=1.0  factor=2.0  jitter=1.0
+  [tenacity] cəhd 1 uğursuz (status=429, retry_after=2.0) → 2.143 san gözləyir
+  [tenacity] cəhd 1 uğursuz (status=429, retry_after=2.0) → 2.120 san gözləyir
+  [tenacity] cəhd 1 uğursuz (status=503, retry_after=None) → 1.052 san gözləyir
+=== NƏTİCƏ ===
+Uğurlu çağırış: 12/12 · uğursuz: 0
+Cəmi HTTP cəhdi: 15 · təkrar cəhd: 3 · statuslar: {'429': 2, '503': 1}
+Ən uzun gözləmə: 2.143 san · ümumi vaxt: 36.32 san
+Yazıldı: out/tenacity_demo.json

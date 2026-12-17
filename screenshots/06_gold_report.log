@@ -1,0 +1,48 @@
+=== Həftə tapşırığı — addım: 06_gold_report ===
+student : Şəbnəm Şahbazova  |  ID: 2026201161  |  qrup: 656TR1
+whoami  : enleul001\amin
+date    : 2026-12-17 09:34:10 +04:00
+os      : nt  python: 3.12.10
+------------------------------------------------------------------------------
+# Gold hesabatı: DuckDB gold_sensor_daily — 7 gün × 4 sensor, PM2.5 > 35 saat sayı
+PS> python src/gold_report.py
+=== GOLD: sensor × gün (orta temp, maks PM2.5, PM2.5 > 35 saat sayı) ===
+gün         sensor  şəhər      orta °C  maks PM2.5  saat >35  oxunuş
+2026-11-01  S74-1   Quba         11.52        58.2         7      24
+2026-11-01  S74-2   Quba         10.47        46.5         3      24
+2026-11-01  S74-3   Quba         11.97        42.5         4      24
+2026-11-01  S74-4   Quba         12.49        40.9         4      24
+2026-11-02  S74-1   Quba         11.52        42.4         2      24
+2026-11-02  S74-2   Quba         10.77        50.4         4      24
+2026-11-02  S74-3   Quba         12.35        44.8         5      24
+2026-11-02  S74-4   Quba         13.70        57.6         6      24
+2026-11-03  S74-1   Quba         12.31        53.1         8      24
+2026-11-03  S74-2   Quba         13.57        49.1         5      24
+2026-11-03  S74-3   Quba         12.31        48.1         4      24
+2026-11-03  S74-4   Quba         10.08        44.2         7      24
+2026-11-04  S74-1   Quba         12.72        53.1         3      24
+2026-11-04  S74-2   Quba         12.33        56.4         6      24
+2026-11-04  S74-3   Quba         12.59        51.0         3      24
+2026-11-04  S74-4   Quba         12.72        52.1         2      24
+2026-11-05  S74-1   Quba         13.17        51.0         4      24
+2026-11-05  S74-2   Quba         14.47        52.2         4      24
+2026-11-05  S74-3   Quba         10.93        45.4         2      24
+2026-11-05  S74-4   Quba         11.26        41.6         5      24
+2026-11-06  S74-1   Quba         13.72        44.7         4      24
+2026-11-06  S74-2   Quba         12.97        49.4         5      24
+2026-11-06  S74-3   Quba         10.69        41.1         6      24
+2026-11-06  S74-4   Quba         13.16        58.5         4      24
+2026-11-07  S74-1   Quba         12.20        41.7         4      24
+2026-11-07  S74-2   Quba         11.17        43.4         4      24
+2026-11-07  S74-3   Quba         11.28        58.4         9      24
+2026-11-07  S74-4   Quba         12.49        45.6         6      24
+
+Sətir sayı: 28 · gün: 7 · sensor: 4
+Cəmi PM2.5 > 35 saat: 130
+Ən çox aşan sensor və gün: S74-3 (Quba) — 2026-11-07: 9 saat (maks PM2.5 = 58.4)
+Sensorlar üzrə cəm (bütün günlər):
+  S74-4    Quba      orta  12.27 °C · maks  58.5 · saat >35: 34
+  S74-3    Quba      orta  11.73 °C · maks  58.4 · saat >35: 33
+  S74-1    Quba      orta  12.45 °C · maks  58.2 · saat >35: 32
+  S74-2    Quba      orta  12.25 °C · maks  56.4 · saat >35: 31
+Yazıldı: C:\Users\Amin\Documents\Default Project\de-w4-M2026201161\out\gold_sensor_daily.csv , C:\Users\Amin\Documents\Default Project\de-w4-M2026201161\out\gold_summary.json

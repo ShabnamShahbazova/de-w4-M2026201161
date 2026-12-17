@@ -1,0 +1,35 @@
+=== Həftə tapşırığı — addım: 01_api_curl ===
+student : Şəbnəm Şahbazova  |  ID: 2026201161  |  qrup: 656TR1
+whoami  : enleul001\amin
+date    : 2026-12-16 22:43:31 +04:00
+os      : nt  python: 3.12.10
+------------------------------------------------------------------------------
+# API kəşfi: server banner-i, curl -i başlıqları, status kodları və Retry-After
+PS> Get-Content -Encoding UTF8 out\mock_api_stdout.txt
+API hazırdır: http://localhost:8000/v1/readings  şəhər=Quba  sensor sayı=4
+
+PS> curl.exe -s -i "http://localhost:8000/v1/readings?date=2026-11-03&page=1&per_page=20" | Select-Object -First 5
+HTTP/1.0 200 OK
+Server: BaseHTTP/0.6 Python/3.12.10
+Date: Wed, 16 Dec 2026 18:43:32 GMT
+Content-Type: application/json
+
+PS> $seen=@{}; for ($i=1; $i -le 160 -and $seen.Count -lt 3; $i++) { $h = @(curl.exe -s -i "http://localhost:8000/v1/readings?date=2026-11-03&page=1&per_page=20"); $code = ($h[0] -split ' ')[1]; if (-not $seen.ContainsKey($code)) { $seen[$code]=1; "--- status $code (sorğu #$i) ---"; $h | Select-Object -First 5 } }
+--- status 200 (sorğu #1) ---
+HTTP/1.0 200 OK
+Server: BaseHTTP/0.6 Python/3.12.10
+Date: Wed, 16 Dec 2026 18:43:32 GMT
+Content-Type: application/json
+
+--- status 429 (sorğu #4) ---
+HTTP/1.0 429 Too Many Requests
+Server: BaseHTTP/0.6 Python/3.12.10
+Date: Wed, 16 Dec 2026 18:43:32 GMT
+Retry-After: 2
+
+--- status 503 (sorğu #6) ---
+HTTP/1.0 503 Service Unavailable
+Server: BaseHTTP/0.6 Python/3.12.10
+Date: Wed, 16 Dec 2026 18:43:32 GMT
+Connection: close
+Content-Type: text/html;charset=utf-8

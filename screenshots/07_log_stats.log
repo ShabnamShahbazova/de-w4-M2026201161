@@ -1,0 +1,39 @@
+=== Həftə tapşırığı — addım: 07_log_stats ===
+student : Şəbnəm Şahbazova  |  ID: 2026201161  |  qrup: 656TR1
+whoami  : enleul001\amin
+date    : 2026-12-17 09:34:14 +04:00
+os      : nt  python: 3.12.10
+------------------------------------------------------------------------------
+# Log statistikası: logs/pipeline.log — sorğu, 429, 503, retry, ən uzun gözləmə
+PS> python src/log_stats.py
+=== LOG STATİSTİKASI (logs/pipeline.log) ===
+  Cəmi HTTP sorğusu (cəhd)                   61
+    HTTP cavabı alındı                       61
+    şəbəkə xətası (timeout/connection)       0
+  Status 200                                 50
+  Status 429                                 4
+  Status 503                                 7
+  Digər status                               0
+  Təkrar cəhdlər (retry)                     11
+    → 429 səbəbilə                           4
+    → 503 səbəbilə                           7
+  Ən uzun gözləmə (san)                      4.706
+  Cəmi gözləmə (san)                         23.271
+  Səhifə sorğuları (generator)               50
+    məlumatlı səhifələr (bronze faylları)    50
+    boş son səhifələr                        0
+  Qaytarılan sətirlər (items)                960
+  Extract run sayı                           10
+  Load run sayı                              10
+  Tamamlanmış run (run_done)                 3
+  give_up / fatal                            0 / 0
+
+Run etiketinə görə:
+  run        extract   sorğu   200   429   503  retry  bronze   sətir
+  airflow          7      42    35     3     4      7      35     672
+  cli              1       6     5     0     1      1       5      96
+  idem             2      13    10     1     2      3      10     192
+
+Ən uzun gözləmə detalı: sətir 64 · 2026-11-01 səhifə 5 · cəhd 3 · status 503 · retry_after=none · backoff=4.000 · jitter=0.706 · sleep=4.706 san
+
+Yazıldı: C:\Users\Amin\Documents\Default Project\de-w4-M2026201161\out\log_stats.json

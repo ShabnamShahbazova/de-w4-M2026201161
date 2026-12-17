@@ -1,0 +1,16 @@
+20261216-224330  00_env  -> 00_env.png
+20261216-224333  01_api_curl  -> 01_api_curl.png
+20261216-224515  02_api_pages  -> 02_api_pages.png
+20261216-224535  03_pipeline_cli  -> 03_pipeline_cli.png
+20261216-224614  04_idempotency  -> 04_idempotency.png
+20261217-093408  05_retry_log  -> 05_retry_log.png
+20261217-093413  06_gold_report  -> 06_gold_report.png
+20261217-093415  07_log_stats  -> 07_log_stats.png
+20261217-093455  08_tenacity  -> 08_tenacity.png
+20261217-093505  09_tests  -> 09_tests.png
+20261217-093509  10_git_log  -> 10_git_log.png
+20261217-093512  11_airflow_status  -> 11_airflow_status.png
+20261217-093700  air_ui_graph  -> 12_airflow_graph.png (brauzer: Airflow UI, week4_2026201161 graph view)
+20261217-093800  air_ui_runs  -> 13_airflow_runs.png (brauzer: Airflow UI, 7 Dag Runs)
+20261217-093900  air_ui_runs_all7  -> 13b_airflow_runs_all7.png (brauzer: Airflow UI, 7 run - Success)
+20261217-094000  air_ui_task_log  -> 14_airflow_task_log.png (brauzer: Airflow UI, extract task log)

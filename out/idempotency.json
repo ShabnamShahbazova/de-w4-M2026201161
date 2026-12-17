@@ -1,0 +1,41 @@
+{
+  "day": "2026-11-01",
+  "run1": {
+    "day": "2026-11-01",
+    "rows_in": 4,
+    "inserted": 4,
+    "updated": 0,
+    "total_rows_before": 0,
+    "total_rows_after": 4,
+    "day_rows_before": 0,
+    "day_rows_after": 4,
+    "loaded_at": "2026-12-16 22:46:03.124313",
+    "count_unchanged": false,
+    "db_total_rows": 4,
+    "db_day_rows": 4,
+    "db_loaded_at": "2026-12-16 22:46:03.124313"
+  },
+  "run2": {
+    "day": "2026-11-01",
+    "rows_in": 4,
+    "inserted": 0,
+    "updated": 4,
+    "total_rows_before": 4,
+    "total_rows_after": 4,
+    "day_rows_before": 4,
+    "day_rows_after": 4,
+    "loaded_at": "2026-12-16 22:46:13.630070",
+    "count_unchanged": true,
+    "db_total_rows": 4,
+    "db_day_rows": 4,
+    "db_loaded_at": "2026-12-16 22:46:13.630070"
+  },
+  "count_unchanged": true,
+  "loaded_at_refreshed": true,
+  "append_control": {
+    "rows_per_insert": 4,
+    "inserts": 2,
+    "rows_after_two_inserts": 8,
+    "duplicates_created": 4
+  }
+}

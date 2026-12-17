@@ -1,0 +1,10 @@
+=== Həftə tapşırığı — addım: 09_tests ===
+student : Şəbnəm Şahbazova  |  ID: 2026201161  |  qrup: 656TR1
+whoami  : enleul001\amin
+date    : 2026-12-17 09:34:57 +04:00
+os      : nt  python: 3.12.10
+------------------------------------------------------------------------------
+# Testlər: pytest — retry qərarları, backoff, idempotentlik və s.
+PS> python -m pytest tests -q
+..........                                                               [100%]
+10 passed in 5.53s

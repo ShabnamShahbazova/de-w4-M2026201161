@@ -1,0 +1,23 @@
+=== Həftə tapşırığı — addım: 05_retry_log ===
+student : Şəbnəm Şahbazova  |  ID: 2026201161  |  qrup: 656TR1
+whoami  : enleul001\amin
+date    : 2026-12-17 09:34:06 +04:00
+os      : nt  python: 3.12.10
+------------------------------------------------------------------------------
+# Retry sübutu: logs/pipeline.log — 429/503, backoff + jitter, ən uzun gözləmə
+PS> Select-String -Path logs\pipeline.log -Pattern 'event=retry ' | Select-Object -First 6 | ForEach-Object { $_.Line }
+2026-12-16 22:45:28,678 WARNING w4 event=retry day=2026-11-01 page=5 attempt=1 status=503 retry_after=none backoff_s=1.000 jitter_s=0.229 sleep_s=1.229 run=cli
+2026-12-16 22:45:48,127 WARNING w4 event=retry day=2026-11-01 page=5 attempt=1 status=503 retry_after=none backoff_s=1.000 jitter_s=0.435 sleep_s=1.435 run=idem
+2026-12-16 22:45:51,620 WARNING w4 event=retry day=2026-11-01 page=5 attempt=2 status=429 retry_after=2.000 backoff_s=2.000 jitter_s=0.576 sleep_s=2.576 run=idem
+2026-12-16 22:45:56,259 WARNING w4 event=retry day=2026-11-01 page=5 attempt=3 status=503 retry_after=none backoff_s=4.000 jitter_s=0.706 sleep_s=4.706 run=idem
+2026-12-16 22:47:09,032 WARNING w4 event=retry day=2026-11-01 page=5 attempt=1 status=429 retry_after=2.000 backoff_s=1.000 jitter_s=0.772 sleep_s=2.772 run=airflow
+2026-12-16 22:47:40,250 WARNING w4 event=retry day=2026-11-04 page=4 attempt=1 status=503 retry_after=none backoff_s=1.000 jitter_s=0.692 sleep_s=1.692 run=airflow
+
+PS> Get-Content logs\pipeline.log -Encoding UTF8 | Select-Object -Skip 60 -First 4
+2026-12-16 22:45:51,620 WARNING w4 event=retry day=2026-11-01 page=5 attempt=2 status=429 retry_after=2.000 backoff_s=2.000 jitter_s=0.576 sleep_s=2.576 run=idem
+2026-12-16 22:45:54,198 INFO w4 event=attempt day=2026-11-01 page=5 attempt=3 max_tries=5 run=idem
+2026-12-16 22:45:56,259 WARNING w4 event=response day=2026-11-01 page=5 attempt=3 status=503 retry_after=none bytes=367 run=idem
+2026-12-16 22:45:56,259 WARNING w4 event=retry day=2026-11-01 page=5 attempt=3 status=503 retry_after=none backoff_s=4.000 jitter_s=0.706 sleep_s=4.706 run=idem
+
+PS> $r = Select-String -Path logs\pipeline.log -Pattern 'event=retry '; $g = Select-String -Path logs\pipeline.log -Pattern 'event=(give_up|fatal)'; "retry sətirləri = $($r.Count) | give_up/fatal = $($g.Count)"
+retry sətirləri = 11 | give_up/fatal = 0

@@ -1,0 +1,50 @@
+=== Həftə tapşırığı — addım: 00_env ===
+student : Şəbnəm Şahbazova  |  ID: 2026201161  |  qrup: 656TR1
+whoami  : enleul001\amin
+date    : 2026-12-16 22:43:27 +04:00
+os      : nt  python: 3.12.10
+------------------------------------------------------------------------------
+# Həftə 4 — mühit: Şəbnəm Şahbazova, ID 2026201161, qrup 656TR1
+PS> whoami
+enleul001\amin
+
+PS> Get-Date -Format 'yyyy-MM-dd HH:mm:ss zzz'
+2026-12-16 22:43:28 +04:00
+
+PS> python --version
+Python 3.12.10
+
+PS> python -c "import sys; sys.path.insert(0, 'src'); from config import STUDENT_ID, DAG_ID; print('student_id=' + STUDENT_ID, '| dag=' + DAG_ID)"
+student_id=2026201161 | dag=week4_2026201161
+
+PS> pip list
+Package            Version
+------------------ ----------
+certifi            2026.11.20
+charset-normalizer 3.5.3
+colorama           0.4.6
+duckdb             2.0.1
+duckdb_engine      0.17.0
+idna               3.22
+iniconfig          2.3.1
+numpy              2.5.5
+packaging          26.4
+pandas             3.1.2
+pillow             13.0.0
+pip                26.3.1
+pluggy             1.7.0
+polars             2.2.0
+polars-runtime-32  2.2.0
+pyarrow            26.0.1
+Pygments           2.21.0
+pytest             9.2.0
+python-dateutil    4.0.0
+requests           2.34.2
+SQLAlchemy         2.1.10
+tenacity           9.2.1
+typing_extensions  4.16.0
+tzdata             2026.6
+urllib3            2.8.1
+
+PS> curl.exe -s -o NUL -w 'API status=%{http_code}\n' 'http://localhost:8000/v1/readings?date=2026-11-03&page=1&per_page=20'
+API status=200

@@ -1,0 +1,385 @@
+2026-12-16 22:45:18,307 INFO w4 event=run_start day=2026-11-01 run=cli api=http://localhost:8000/v1/readings per_page=20 max_tries=5
+2026-12-16 22:45:18,307 INFO w4 event=extract_start day=2026-11-01 api=http://localhost:8000/v1/readings per_page=20 max_tries=5 base_delay=1.00 factor=2.00 max_delay=30.0 jitter=1.0 timeout=10.0 run=cli
+2026-12-16 22:45:18,307 INFO w4 event=attempt day=2026-11-01 page=1 attempt=1 max_tries=5 run=cli
+2026-12-16 22:45:20,384 INFO w4 event=response day=2026-11-01 page=1 attempt=1 status=200 items=20 bytes=1947 run=cli
+2026-12-16 22:45:20,384 INFO w4 event=page day=2026-11-01 page=1 items=20 city=Quba run=cli
+2026-12-16 22:45:20,384 INFO w4 event=bronze_write day=2026-11-01 page=1 path=bronze/2026-11-01/page_1.json items=20 bytes=1947 run=cli
+2026-12-16 22:45:20,384 INFO w4 event=attempt day=2026-11-01 page=2 attempt=1 max_tries=5 run=cli
+2026-12-16 22:45:22,465 INFO w4 event=response day=2026-11-01 page=2 attempt=1 status=200 items=20 bytes=1947 run=cli
+2026-12-16 22:45:22,466 INFO w4 event=page day=2026-11-01 page=2 items=20 city=Quba run=cli
+2026-12-16 22:45:22,468 INFO w4 event=bronze_write day=2026-11-01 page=2 path=bronze/2026-11-01/page_2.json items=20 bytes=1947 run=cli
+2026-12-16 22:45:22,468 INFO w4 event=attempt day=2026-11-01 page=3 attempt=1 max_tries=5 run=cli
+2026-12-16 22:45:24,540 INFO w4 event=response day=2026-11-01 page=3 attempt=1 status=200 items=20 bytes=1950 run=cli
+2026-12-16 22:45:24,540 INFO w4 event=page day=2026-11-01 page=3 items=20 city=Quba run=cli
+2026-12-16 22:45:24,540 INFO w4 event=bronze_write day=2026-11-01 page=3 path=bronze/2026-11-01/page_3.json items=20 bytes=1950 run=cli
+2026-12-16 22:45:24,540 INFO w4 event=attempt day=2026-11-01 page=4 attempt=1 max_tries=5 run=cli
+2026-12-16 22:45:26,617 INFO w4 event=response day=2026-11-01 page=4 attempt=1 status=200 items=20 bytes=1948 run=cli
+2026-12-16 22:45:26,617 INFO w4 event=page day=2026-11-01 page=4 items=20 city=Quba run=cli
+2026-12-16 22:45:26,617 INFO w4 event=bronze_write day=2026-11-01 page=4 path=bronze/2026-11-01/page_4.json items=20 bytes=1948 run=cli
+2026-12-16 22:45:26,617 INFO w4 event=attempt day=2026-11-01 page=5 attempt=1 max_tries=5 run=cli
+2026-12-16 22:45:28,678 WARNING w4 event=response day=2026-11-01 page=5 attempt=1 status=503 retry_after=none bytes=367 run=cli
+2026-12-16 22:45:28,678 WARNING w4 event=retry day=2026-11-01 page=5 attempt=1 status=503 retry_after=none backoff_s=1.000 jitter_s=0.229 sleep_s=1.229 run=cli
+2026-12-16 22:45:29,914 INFO w4 event=attempt day=2026-11-01 page=5 attempt=2 max_tries=5 run=cli
+2026-12-16 22:45:31,974 INFO w4 event=response day=2026-11-01 page=5 attempt=2 status=200 items=16 bytes=1565 run=cli
+2026-12-16 22:45:31,974 INFO w4 event=page day=2026-11-01 page=5 items=16 city=Quba run=cli
+2026-12-16 22:45:31,974 INFO w4 event=bronze_write day=2026-11-01 page=5 path=bronze/2026-11-01/page_5.json items=16 bytes=1565 run=cli
+2026-12-16 22:45:31,974 INFO w4 event=extract_done day=2026-11-01 pages_with_data=5 pages_requested=5 items=96 http_responses=6 network_errors=0 status_200=5 status_429=0 status_503=1 other_status=0 retries=1 max_sleep_s=1.229 run=cli
+2026-12-16 22:45:31,974 INFO w4 event=transform_start day=2026-11-01 run=cli
+2026-12-16 22:45:31,989 INFO w4 event=bronze_read day=2026-11-01 pages=5 pages_with_items=5 rows=96 run=cli
+2026-12-16 22:45:32,040 INFO w4 event=silver_validate day=2026-11-01 rows_in=96 rows_out=96 nulls_dropped=0 duplicates_dropped=0 invalid_dropped=0 sensors=4 hours_min=24 hours_max=24 run=cli
+2026-12-16 22:45:32,069 INFO w4 event=silver_write day=2026-11-01 path=silver/day=2026-11-01/readings.parquet rows=96 sensors=4 columns=sensor,city,ts,temp_c,pm25,day bytes=2827 run=cli
+2026-12-16 22:45:32,087 INFO w4 event=gold_write day=2026-11-01 path=gold/day=2026-11-01/sensor_daily.parquet rows=4 threshold=35.0 total_hours_pm25_gt_35=18 top_sensor=S74-1 top_hours=7 top_max_pm25=58.2 run=cli
+2026-12-16 22:45:32,087 INFO w4 event=transform_done day=2026-11-01 silver_rows=96 gold_rows=4 run=cli
+2026-12-16 22:45:32,319 INFO w4 event=load_start day=2026-11-01 db=warehouse.duckdb rows_in=4 total_rows_before=0 day_rows_before=0 run=cli
+2026-12-16 22:45:32,370 INFO w4 event=load_done day=2026-11-01 rows_in=4 inserted=4 updated=0 total_rows_before=0 total_rows_after=4 day_rows_before=0 day_rows_after=4 count_unchanged=false loaded_at=2026-12-16 22:45:32.328375 run=cli
+2026-12-16 22:45:32,370 INFO w4 event=run_done day=2026-11-01 run=cli bronze=bronze/2026-11-01 gold=gold/day=2026-11-01/sensor_daily.parquet total_rows=4 day_rows=4 count_unchanged=false
+2026-12-16 22:45:37,752 INFO w4 event=idem_reset day=2026-11-01 deleted_day_rows=4 total_rows_after_reset=0 run=idem
+2026-12-16 22:45:37,752 INFO w4 event=idem_marker phase=run1 day=2026-11-01 run=idem
+2026-12-16 22:45:37,752 INFO w4 event=run_start day=2026-11-01 run=idem api=http://localhost:8000/v1/readings per_page=20 max_tries=5
+2026-12-16 22:45:37,752 INFO w4 event=extract_start day=2026-11-01 api=http://localhost:8000/v1/readings per_page=20 max_tries=5 base_delay=1.00 factor=2.00 max_delay=30.0 jitter=1.0 timeout=10.0 run=idem
+2026-12-16 22:45:37,752 INFO w4 event=attempt day=2026-11-01 page=1 attempt=1 max_tries=5 run=idem
+2026-12-16 22:45:39,835 INFO w4 event=response day=2026-11-01 page=1 attempt=1 status=200 items=20 bytes=1947 run=idem
+2026-12-16 22:45:39,835 INFO w4 event=page day=2026-11-01 page=1 items=20 city=Quba run=idem
+2026-12-16 22:45:39,835 INFO w4 event=bronze_write day=2026-11-01 page=1 path=bronze/2026-11-01/page_1.json items=20 bytes=1947 run=idem
+2026-12-16 22:45:39,835 INFO w4 event=attempt day=2026-11-01 page=2 attempt=1 max_tries=5 run=idem
+2026-12-16 22:45:41,913 INFO w4 event=response day=2026-11-01 page=2 attempt=1 status=200 items=20 bytes=1947 run=idem
+2026-12-16 22:45:41,913 INFO w4 event=page day=2026-11-01 page=2 items=20 city=Quba run=idem
+2026-12-16 22:45:41,913 INFO w4 event=bronze_write day=2026-11-01 page=2 path=bronze/2026-11-01/page_2.json items=20 bytes=1947 run=idem
+2026-12-16 22:45:41,913 INFO w4 event=attempt day=2026-11-01 page=3 attempt=1 max_tries=5 run=idem
+2026-12-16 22:45:44,007 INFO w4 event=response day=2026-11-01 page=3 attempt=1 status=200 items=20 bytes=1950 run=idem
+2026-12-16 22:45:44,007 INFO w4 event=page day=2026-11-01 page=3 items=20 city=Quba run=idem
+2026-12-16 22:45:44,013 INFO w4 event=bronze_write day=2026-11-01 page=3 path=bronze/2026-11-01/page_3.json items=20 bytes=1950 run=idem
+2026-12-16 22:45:44,013 INFO w4 event=attempt day=2026-11-01 page=4 attempt=1 max_tries=5 run=idem
+2026-12-16 22:45:46,085 INFO w4 event=response day=2026-11-01 page=4 attempt=1 status=200 items=20 bytes=1948 run=idem
+2026-12-16 22:45:46,085 INFO w4 event=page day=2026-11-01 page=4 items=20 city=Quba run=idem
+2026-12-16 22:45:46,085 INFO w4 event=bronze_write day=2026-11-01 page=4 path=bronze/2026-11-01/page_4.json items=20 bytes=1948 run=idem
+2026-12-16 22:45:46,085 INFO w4 event=attempt day=2026-11-01 page=5 attempt=1 max_tries=5 run=idem
+2026-12-16 22:45:48,127 WARNING w4 event=response day=2026-11-01 page=5 attempt=1 status=503 retry_after=none bytes=367 run=idem
+2026-12-16 22:45:48,127 WARNING w4 event=retry day=2026-11-01 page=5 attempt=1 status=503 retry_after=none backoff_s=1.000 jitter_s=0.435 sleep_s=1.435 run=idem
+2026-12-16 22:45:49,563 INFO w4 event=attempt day=2026-11-01 page=5 attempt=2 max_tries=5 run=idem
+2026-12-16 22:45:51,618 WARNING w4 event=response day=2026-11-01 page=5 attempt=2 status=429 retry_after=2.000 bytes=0 run=idem
+2026-12-16 22:45:51,620 WARNING w4 event=retry day=2026-11-01 page=5 attempt=2 status=429 retry_after=2.000 backoff_s=2.000 jitter_s=0.576 sleep_s=2.576 run=idem
+2026-12-16 22:45:54,198 INFO w4 event=attempt day=2026-11-01 page=5 attempt=3 max_tries=5 run=idem
+2026-12-16 22:45:56,259 WARNING w4 event=response day=2026-11-01 page=5 attempt=3 status=503 retry_after=none bytes=367 run=idem
+2026-12-16 22:45:56,259 WARNING w4 event=retry day=2026-11-01 page=5 attempt=3 status=503 retry_after=none backoff_s=4.000 jitter_s=0.706 sleep_s=4.706 run=idem
+2026-12-16 22:46:00,966 INFO w4 event=attempt day=2026-11-01 page=5 attempt=4 max_tries=5 run=idem
+2026-12-16 22:46:03,005 INFO w4 event=response day=2026-11-01 page=5 attempt=4 status=200 items=16 bytes=1565 run=idem
+2026-12-16 22:46:03,005 INFO w4 event=page day=2026-11-01 page=5 items=16 city=Quba run=idem
+2026-12-16 22:46:03,005 INFO w4 event=bronze_write day=2026-11-01 page=5 path=bronze/2026-11-01/page_5.json items=16 bytes=1565 run=idem
+2026-12-16 22:46:03,005 INFO w4 event=extract_done day=2026-11-01 pages_with_data=5 pages_requested=5 items=96 http_responses=8 network_errors=0 status_200=5 status_429=1 status_503=2 other_status=0 retries=3 max_sleep_s=4.706 run=idem
+2026-12-16 22:46:03,005 INFO w4 event=transform_start day=2026-11-01 run=idem
+2026-12-16 22:46:03,019 INFO w4 event=bronze_read day=2026-11-01 pages=5 pages_with_items=5 rows=96 run=idem
+2026-12-16 22:46:03,035 INFO w4 event=silver_validate day=2026-11-01 rows_in=96 rows_out=96 nulls_dropped=0 duplicates_dropped=0 invalid_dropped=0 sensors=4 hours_min=24 hours_max=24 run=idem
+2026-12-16 22:46:03,035 INFO w4 event=silver_write day=2026-11-01 path=silver/day=2026-11-01/readings.parquet rows=96 sensors=4 columns=sensor,city,ts,temp_c,pm25,day bytes=2827 run=idem
+2026-12-16 22:46:03,051 INFO w4 event=gold_write day=2026-11-01 path=gold/day=2026-11-01/sensor_daily.parquet rows=4 threshold=35.0 total_hours_pm25_gt_35=18 top_sensor=S74-1 top_hours=7 top_max_pm25=58.2 run=idem
+2026-12-16 22:46:03,051 INFO w4 event=transform_done day=2026-11-01 silver_rows=96 gold_rows=4 run=idem
+2026-12-16 22:46:03,116 INFO w4 event=load_start day=2026-11-01 db=warehouse.duckdb rows_in=4 total_rows_before=0 day_rows_before=0 run=idem
+2026-12-16 22:46:03,153 INFO w4 event=load_done day=2026-11-01 rows_in=4 inserted=4 updated=0 total_rows_before=0 total_rows_after=4 day_rows_before=0 day_rows_after=4 count_unchanged=false loaded_at=2026-12-16 22:46:03.124313 run=idem
+2026-12-16 22:46:03,153 INFO w4 event=run_done day=2026-11-01 run=idem bronze=bronze/2026-11-01 gold=gold/day=2026-11-01/sensor_daily.parquet total_rows=4 day_rows=4 count_unchanged=false
+2026-12-16 22:46:03,203 INFO w4 event=idem_marker phase=run2 day=2026-11-01 run=idem
+2026-12-16 22:46:03,203 INFO w4 event=run_start day=2026-11-01 run=idem api=http://localhost:8000/v1/readings per_page=20 max_tries=5
+2026-12-16 22:46:03,203 INFO w4 event=extract_start day=2026-11-01 api=http://localhost:8000/v1/readings per_page=20 max_tries=5 base_delay=1.00 factor=2.00 max_delay=30.0 jitter=1.0 timeout=10.0 run=idem
+2026-12-16 22:46:03,203 INFO w4 event=attempt day=2026-11-01 page=1 attempt=1 max_tries=5 run=idem
+2026-12-16 22:46:05,281 INFO w4 event=response day=2026-11-01 page=1 attempt=1 status=200 items=20 bytes=1947 run=idem
+2026-12-16 22:46:05,281 INFO w4 event=page day=2026-11-01 page=1 items=20 city=Quba run=idem
+2026-12-16 22:46:05,281 INFO w4 event=bronze_write day=2026-11-01 page=1 path=bronze/2026-11-01/page_1.json items=20 bytes=1947 run=idem
+2026-12-16 22:46:05,281 INFO w4 event=attempt day=2026-11-01 page=2 attempt=1 max_tries=5 run=idem
+2026-12-16 22:46:07,341 INFO w4 event=response day=2026-11-01 page=2 attempt=1 status=200 items=20 bytes=1947 run=idem
+2026-12-16 22:46:07,341 INFO w4 event=page day=2026-11-01 page=2 items=20 city=Quba run=idem
+2026-12-16 22:46:07,345 INFO w4 event=bronze_write day=2026-11-01 page=2 path=bronze/2026-11-01/page_2.json items=20 bytes=1947 run=idem
+2026-12-16 22:46:07,345 INFO w4 event=attempt day=2026-11-01 page=3 attempt=1 max_tries=5 run=idem
+2026-12-16 22:46:09,402 INFO w4 event=response day=2026-11-01 page=3 attempt=1 status=200 items=20 bytes=1950 run=idem
+2026-12-16 22:46:09,402 INFO w4 event=page day=2026-11-01 page=3 items=20 city=Quba run=idem
+2026-12-16 22:46:09,421 INFO w4 event=bronze_write day=2026-11-01 page=3 path=bronze/2026-11-01/page_3.json items=20 bytes=1950 run=idem
+2026-12-16 22:46:09,434 INFO w4 event=attempt day=2026-11-01 page=4 attempt=1 max_tries=5 run=idem
+2026-12-16 22:46:11,508 INFO w4 event=response day=2026-11-01 page=4 attempt=1 status=200 items=20 bytes=1948 run=idem
+2026-12-16 22:46:11,509 INFO w4 event=page day=2026-11-01 page=4 items=20 city=Quba run=idem
+2026-12-16 22:46:11,511 INFO w4 event=bronze_write day=2026-11-01 page=4 path=bronze/2026-11-01/page_4.json items=20 bytes=1948 run=idem
+2026-12-16 22:46:11,511 INFO w4 event=attempt day=2026-11-01 page=5 attempt=1 max_tries=5 run=idem
+2026-12-16 22:46:13,568 INFO w4 event=response day=2026-11-01 page=5 attempt=1 status=200 items=16 bytes=1565 run=idem
+2026-12-16 22:46:13,568 INFO w4 event=page day=2026-11-01 page=5 items=16 city=Quba run=idem
+2026-12-16 22:46:13,568 INFO w4 event=bronze_write day=2026-11-01 page=5 path=bronze/2026-11-01/page_5.json items=16 bytes=1565 run=idem
+2026-12-16 22:46:13,568 INFO w4 event=extract_done day=2026-11-01 pages_with_data=5 pages_requested=5 items=96 http_responses=5 network_errors=0 status_200=5 status_429=0 status_503=0 other_status=0 retries=0 max_sleep_s=0.000 run=idem
+2026-12-16 22:46:13,568 INFO w4 event=transform_start day=2026-11-01 run=idem
+2026-12-16 22:46:13,574 INFO w4 event=bronze_read day=2026-11-01 pages=5 pages_with_items=5 rows=96 run=idem
+2026-12-16 22:46:13,574 INFO w4 event=silver_validate day=2026-11-01 rows_in=96 rows_out=96 nulls_dropped=0 duplicates_dropped=0 invalid_dropped=0 sensors=4 hours_min=24 hours_max=24 run=idem
+2026-12-16 22:46:13,584 INFO w4 event=silver_write day=2026-11-01 path=silver/day=2026-11-01/readings.parquet rows=96 sensors=4 columns=sensor,city,ts,temp_c,pm25,day bytes=2827 run=idem
+2026-12-16 22:46:13,591 INFO w4 event=gold_write day=2026-11-01 path=gold/day=2026-11-01/sensor_daily.parquet rows=4 threshold=35.0 total_hours_pm25_gt_35=18 top_sensor=S74-1 top_hours=7 top_max_pm25=58.2 run=idem
+2026-12-16 22:46:13,591 INFO w4 event=transform_done day=2026-11-01 silver_rows=96 gold_rows=4 run=idem
+2026-12-16 22:46:13,627 INFO w4 event=load_start day=2026-11-01 db=warehouse.duckdb rows_in=4 total_rows_before=4 day_rows_before=4 run=idem
+2026-12-16 22:46:13,685 INFO w4 event=load_done day=2026-11-01 rows_in=4 inserted=0 updated=4 total_rows_before=4 total_rows_after=4 day_rows_before=4 day_rows_after=4 count_unchanged=true loaded_at=2026-12-16 22:46:13.630070 run=idem
+2026-12-16 22:46:13,685 INFO w4 event=run_done day=2026-11-01 run=idem bronze=bronze/2026-11-01 gold=gold/day=2026-11-01/sensor_daily.parquet total_rows=4 day_rows=4 count_unchanged=true
+2026-12-16 22:46:13,764 INFO w4 event=idem_result day=2026-11-01 run1_total=4 run2_total=4 run1_day=4 run2_day=4 count_unchanged=true loaded_at_refreshed=true append_control_rows=8 run=idem
+2026-12-16 22:47:08,941 INFO w4 event=task_start task=extract day=2026-11-01 dag=week4_2026201161 run=airflow
+2026-12-16 22:47:08,949 INFO w4 event=extract_start day=2026-11-01 api=http://localhost:8000/v1/readings per_page=20 max_tries=5 base_delay=1.00 factor=2.00 max_delay=30.0 jitter=1.0 timeout=10.0 run=airflow
+2026-12-16 22:47:08,950 INFO w4 event=attempt day=2026-11-01 page=1 attempt=1 max_tries=5 run=airflow
+2026-12-16 22:47:08,958 INFO w4 event=response day=2026-11-01 page=1 attempt=1 status=200 items=20 bytes=1947 run=airflow
+2026-12-16 22:47:08,960 INFO w4 event=page day=2026-11-01 page=1 items=20 city=Quba run=airflow
+2026-12-16 22:47:08,976 INFO w4 event=bronze_write day=2026-11-01 page=1 path=bronze/2026-11-01/page_1.json items=20 bytes=1947 run=airflow
+2026-12-16 22:47:08,977 INFO w4 event=attempt day=2026-11-01 page=2 attempt=1 max_tries=5 run=airflow
+2026-12-16 22:47:08,980 INFO w4 event=response day=2026-11-01 page=2 attempt=1 status=200 items=20 bytes=1947 run=airflow
+2026-12-16 22:47:08,981 INFO w4 event=page day=2026-11-01 page=2 items=20 city=Quba run=airflow
+2026-12-16 22:47:08,995 INFO w4 event=bronze_write day=2026-11-01 page=2 path=bronze/2026-11-01/page_2.json items=20 bytes=1947 run=airflow
+2026-12-16 22:47:08,996 INFO w4 event=attempt day=2026-11-01 page=3 attempt=1 max_tries=5 run=airflow
+2026-12-16 22:47:08,998 INFO w4 event=response day=2026-11-01 page=3 attempt=1 status=200 items=20 bytes=1950 run=airflow
+2026-12-16 22:47:08,999 INFO w4 event=page day=2026-11-01 page=3 items=20 city=Quba run=airflow
+2026-12-16 22:47:09,014 INFO w4 event=bronze_write day=2026-11-01 page=3 path=bronze/2026-11-01/page_3.json items=20 bytes=1950 run=airflow
+2026-12-16 22:47:09,014 INFO w4 event=attempt day=2026-11-01 page=4 attempt=1 max_tries=5 run=airflow
+2026-12-16 22:47:09,017 INFO w4 event=response day=2026-11-01 page=4 attempt=1 status=200 items=20 bytes=1948 run=airflow
+2026-12-16 22:47:09,018 INFO w4 event=page day=2026-11-01 page=4 items=20 city=Quba run=airflow
+2026-12-16 22:47:09,028 INFO w4 event=bronze_write day=2026-11-01 page=4 path=bronze/2026-11-01/page_4.json items=20 bytes=1948 run=airflow
+2026-12-16 22:47:09,029 INFO w4 event=attempt day=2026-11-01 page=5 attempt=1 max_tries=5 run=airflow
+2026-12-16 22:47:09,031 WARNING w4 event=response day=2026-11-01 page=5 attempt=1 status=429 retry_after=2.000 bytes=0 run=airflow
+2026-12-16 22:47:09,032 WARNING w4 event=retry day=2026-11-01 page=5 attempt=1 status=429 retry_after=2.000 backoff_s=1.000 jitter_s=0.772 sleep_s=2.772 run=airflow
+2026-12-16 22:47:11,805 INFO w4 event=attempt day=2026-11-01 page=5 attempt=2 max_tries=5 run=airflow
+2026-12-16 22:47:11,809 INFO w4 event=response day=2026-11-01 page=5 attempt=2 status=200 items=16 bytes=1565 run=airflow
+2026-12-16 22:47:11,810 INFO w4 event=page day=2026-11-01 page=5 items=16 city=Quba run=airflow
+2026-12-16 22:47:11,837 INFO w4 event=bronze_write day=2026-11-01 page=5 path=bronze/2026-11-01/page_5.json items=16 bytes=1565 run=airflow
+2026-12-16 22:47:11,850 INFO w4 event=extract_done day=2026-11-01 pages_with_data=5 pages_requested=5 items=96 http_responses=6 network_errors=0 status_200=5 status_429=1 status_503=0 other_status=0 retries=1 max_sleep_s=2.772 run=airflow
+2026-12-16 22:47:11,852 INFO w4 event=task_done task=extract day=2026-11-01 path=/mnt/c/Users/Amin/Documents/Default Project/de-w4-M2026201161/data/bronze/2026-11-01 run=airflow
+2026-12-16 22:47:14,770 INFO w4 event=task_start task=transform day=2026-11-01 dag=week4_2026201161 bronze=/mnt/c/Users/Amin/Documents/Default Project/de-w4-M2026201161/data/bronze/2026-11-01 run=airflow
+2026-12-16 22:47:14,772 INFO w4 event=transform_start day=2026-11-01 run=airflow
+2026-12-16 22:47:14,816 INFO w4 event=bronze_read day=2026-11-01 pages=5 pages_with_items=5 rows=96 run=airflow
+2026-12-16 22:47:14,834 INFO w4 event=silver_validate day=2026-11-01 rows_in=96 rows_out=96 nulls_dropped=0 duplicates_dropped=0 invalid_dropped=0 sensors=4 hours_min=24 hours_max=24 run=airflow
+2026-12-16 22:47:14,910 INFO w4 event=silver_write day=2026-11-01 path=silver/day=2026-11-01/readings.parquet rows=96 sensors=4 columns=sensor,city,ts,temp_c,pm25,day bytes=2827 run=airflow
+2026-12-16 22:47:14,987 INFO w4 event=gold_write day=2026-11-01 path=gold/day=2026-11-01/sensor_daily.parquet rows=4 threshold=35.0 total_hours_pm25_gt_35=18 top_sensor=S74-1 top_hours=7 top_max_pm25=58.2 run=airflow
+2026-12-16 22:47:14,989 INFO w4 event=transform_done day=2026-11-01 silver_rows=96 gold_rows=4 run=airflow
+2026-12-16 22:47:14,991 INFO w4 event=task_done task=transform day=2026-11-01 path=/mnt/c/Users/Amin/Documents/Default Project/de-w4-M2026201161/data/gold/day=2026-11-01/sensor_daily.parquet run=airflow
+2026-12-16 22:47:17,731 INFO w4 event=task_start task=load day=2026-11-01 dag=week4_2026201161 gold=/mnt/c/Users/Amin/Documents/Default Project/de-w4-M2026201161/data/gold/day=2026-11-01/sensor_daily.parquet run=airflow
+2026-12-16 22:47:17,902 INFO w4 event=load_start day=2026-11-01 db=warehouse.duckdb rows_in=4 total_rows_before=4 day_rows_before=4 run=airflow
+2026-12-16 22:47:17,970 INFO w4 event=load_done day=2026-11-01 rows_in=4 inserted=0 updated=4 total_rows_before=4 total_rows_after=4 day_rows_before=4 day_rows_after=4 count_unchanged=true loaded_at=2026-12-16 22:47:17.904270 run=airflow
+2026-12-16 22:47:17,971 INFO w4 event=task_done task=load day=2026-11-01 total_rows=4 day_rows=4 count_unchanged=true run=airflow
+2026-12-16 22:47:20,966 INFO w4 event=task_start task=extract day=2026-11-02 dag=week4_2026201161 run=airflow
+2026-12-16 22:47:20,970 INFO w4 event=extract_start day=2026-11-02 api=http://localhost:8000/v1/readings per_page=20 max_tries=5 base_delay=1.00 factor=2.00 max_delay=30.0 jitter=1.0 timeout=10.0 run=airflow
+2026-12-16 22:47:20,971 INFO w4 event=attempt day=2026-11-02 page=1 attempt=1 max_tries=5 run=airflow
+2026-12-16 22:47:20,978 INFO w4 event=response day=2026-11-02 page=1 attempt=1 status=200 items=20 bytes=1945 run=airflow
+2026-12-16 22:47:20,979 INFO w4 event=page day=2026-11-02 page=1 items=20 city=Quba run=airflow
+2026-12-16 22:47:20,994 INFO w4 event=bronze_write day=2026-11-02 page=1 path=bronze/2026-11-02/page_1.json items=20 bytes=1945 run=airflow
+2026-12-16 22:47:20,995 INFO w4 event=attempt day=2026-11-02 page=2 attempt=1 max_tries=5 run=airflow
+2026-12-16 22:47:20,998 INFO w4 event=response day=2026-11-02 page=2 attempt=1 status=200 items=20 bytes=1949 run=airflow
+2026-12-16 22:47:20,998 INFO w4 event=page day=2026-11-02 page=2 items=20 city=Quba run=airflow
+2026-12-16 22:47:21,012 INFO w4 event=bronze_write day=2026-11-02 page=2 path=bronze/2026-11-02/page_2.json items=20 bytes=1949 run=airflow
+2026-12-16 22:47:21,013 INFO w4 event=attempt day=2026-11-02 page=3 attempt=1 max_tries=5 run=airflow
+2026-12-16 22:47:21,016 INFO w4 event=response day=2026-11-02 page=3 attempt=1 status=200 items=20 bytes=1952 run=airflow
+2026-12-16 22:47:21,017 INFO w4 event=page day=2026-11-02 page=3 items=20 city=Quba run=airflow
+2026-12-16 22:47:21,030 INFO w4 event=bronze_write day=2026-11-02 page=3 path=bronze/2026-11-02/page_3.json items=20 bytes=1952 run=airflow
+2026-12-16 22:47:21,031 INFO w4 event=attempt day=2026-11-02 page=4 attempt=1 max_tries=5 run=airflow
+2026-12-16 22:47:21,034 INFO w4 event=response day=2026-11-02 page=4 attempt=1 status=200 items=20 bytes=1948 run=airflow
+2026-12-16 22:47:21,035 INFO w4 event=page day=2026-11-02 page=4 items=20 city=Quba run=airflow
+2026-12-16 22:47:21,048 INFO w4 event=bronze_write day=2026-11-02 page=4 path=bronze/2026-11-02/page_4.json items=20 bytes=1948 run=airflow
+2026-12-16 22:47:21,049 INFO w4 event=attempt day=2026-11-02 page=5 attempt=1 max_tries=5 run=airflow
+2026-12-16 22:47:21,051 INFO w4 event=response day=2026-11-02 page=5 attempt=1 status=200 items=16 bytes=1563 run=airflow
+2026-12-16 22:47:21,052 INFO w4 event=page day=2026-11-02 page=5 items=16 city=Quba run=airflow
+2026-12-16 22:47:21,065 INFO w4 event=bronze_write day=2026-11-02 page=5 path=bronze/2026-11-02/page_5.json items=16 bytes=1563 run=airflow
+2026-12-16 22:47:21,073 INFO w4 event=extract_done day=2026-11-02 pages_with_data=5 pages_requested=5 items=96 http_responses=5 network_errors=0 status_200=5 status_429=0 status_503=0 other_status=0 retries=0 max_sleep_s=0.000 run=airflow
+2026-12-16 22:47:21,075 INFO w4 event=task_done task=extract day=2026-11-02 path=/mnt/c/Users/Amin/Documents/Default Project/de-w4-M2026201161/data/bronze/2026-11-02 run=airflow
+2026-12-16 22:47:23,722 INFO w4 event=task_start task=transform day=2026-11-02 dag=week4_2026201161 bronze=/mnt/c/Users/Amin/Documents/Default Project/de-w4-M2026201161/data/bronze/2026-11-02 run=airflow
+2026-12-16 22:47:23,724 INFO w4 event=transform_start day=2026-11-02 run=airflow
+2026-12-16 22:47:23,769 INFO w4 event=bronze_read day=2026-11-02 pages=5 pages_with_items=5 rows=96 run=airflow
+2026-12-16 22:47:23,794 INFO w4 event=silver_validate day=2026-11-02 rows_in=96 rows_out=96 nulls_dropped=0 duplicates_dropped=0 invalid_dropped=0 sensors=4 hours_min=24 hours_max=24 run=airflow
+2026-12-16 22:47:23,847 INFO w4 event=silver_write day=2026-11-02 path=silver/day=2026-11-02/readings.parquet rows=96 sensors=4 columns=sensor,city,ts,temp_c,pm25,day bytes=2768 run=airflow
+2026-12-16 22:47:23,909 INFO w4 event=gold_write day=2026-11-02 path=gold/day=2026-11-02/sensor_daily.parquet rows=4 threshold=35.0 total_hours_pm25_gt_35=17 top_sensor=S74-4 top_hours=6 top_max_pm25=57.6 run=airflow
+2026-12-16 22:47:23,910 INFO w4 event=transform_done day=2026-11-02 silver_rows=96 gold_rows=4 run=airflow
+2026-12-16 22:47:23,912 INFO w4 event=task_done task=transform day=2026-11-02 path=/mnt/c/Users/Amin/Documents/Default Project/de-w4-M2026201161/data/gold/day=2026-11-02/sensor_daily.parquet run=airflow
+2026-12-16 22:47:26,585 INFO w4 event=task_start task=load day=2026-11-02 dag=week4_2026201161 gold=/mnt/c/Users/Amin/Documents/Default Project/de-w4-M2026201161/data/gold/day=2026-11-02/sensor_daily.parquet run=airflow
+2026-12-16 22:47:26,734 INFO w4 event=load_start day=2026-11-02 db=warehouse.duckdb rows_in=4 total_rows_before=4 day_rows_before=0 run=airflow
+2026-12-16 22:47:26,845 INFO w4 event=load_done day=2026-11-02 rows_in=4 inserted=4 updated=0 total_rows_before=4 total_rows_after=8 day_rows_before=0 day_rows_after=4 count_unchanged=false loaded_at=2026-12-16 22:47:26.736888 run=airflow
+2026-12-16 22:47:26,846 INFO w4 event=task_done task=load day=2026-11-02 total_rows=8 day_rows=4 count_unchanged=false run=airflow
+2026-12-16 22:47:30,047 INFO w4 event=task_start task=extract day=2026-11-03 dag=week4_2026201161 run=airflow
+2026-12-16 22:47:30,057 INFO w4 event=extract_start day=2026-11-03 api=http://localhost:8000/v1/readings per_page=20 max_tries=5 base_delay=1.00 factor=2.00 max_delay=30.0 jitter=1.0 timeout=10.0 run=airflow
+2026-12-16 22:47:30,059 INFO w4 event=attempt day=2026-11-03 page=1 attempt=1 max_tries=5 run=airflow
+2026-12-16 22:47:30,067 INFO w4 event=response day=2026-11-03 page=1 attempt=1 status=200 items=20 bytes=1951 run=airflow
+2026-12-16 22:47:30,069 INFO w4 event=page day=2026-11-03 page=1 items=20 city=Quba run=airflow
+2026-12-16 22:47:30,086 INFO w4 event=bronze_write day=2026-11-03 page=1 path=bronze/2026-11-03/page_1.json items=20 bytes=1951 run=airflow
+2026-12-16 22:47:30,087 INFO w4 event=attempt day=2026-11-03 page=2 attempt=1 max_tries=5 run=airflow
+2026-12-16 22:47:30,090 INFO w4 event=response day=2026-11-03 page=2 attempt=1 status=200 items=20 bytes=1942 run=airflow
+2026-12-16 22:47:30,092 INFO w4 event=page day=2026-11-03 page=2 items=20 city=Quba run=airflow
+2026-12-16 22:47:30,113 INFO w4 event=bronze_write day=2026-11-03 page=2 path=bronze/2026-11-03/page_2.json items=20 bytes=1942 run=airflow
+2026-12-16 22:47:30,115 INFO w4 event=attempt day=2026-11-03 page=3 attempt=1 max_tries=5 run=airflow
+2026-12-16 22:47:30,119 INFO w4 event=response day=2026-11-03 page=3 attempt=1 status=200 items=20 bytes=1950 run=airflow
+2026-12-16 22:47:30,120 INFO w4 event=page day=2026-11-03 page=3 items=20 city=Quba run=airflow
+2026-12-16 22:47:30,140 INFO w4 event=bronze_write day=2026-11-03 page=3 path=bronze/2026-11-03/page_3.json items=20 bytes=1950 run=airflow
+2026-12-16 22:47:30,142 INFO w4 event=attempt day=2026-11-03 page=4 attempt=1 max_tries=5 run=airflow
+2026-12-16 22:47:30,145 INFO w4 event=response day=2026-11-03 page=4 attempt=1 status=200 items=20 bytes=1951 run=airflow
+2026-12-16 22:47:30,146 INFO w4 event=page day=2026-11-03 page=4 items=20 city=Quba run=airflow
+2026-12-16 22:47:30,173 INFO w4 event=bronze_write day=2026-11-03 page=4 path=bronze/2026-11-03/page_4.json items=20 bytes=1951 run=airflow
+2026-12-16 22:47:30,175 INFO w4 event=attempt day=2026-11-03 page=5 attempt=1 max_tries=5 run=airflow
+2026-12-16 22:47:30,179 INFO w4 event=response day=2026-11-03 page=5 attempt=1 status=200 items=16 bytes=1566 run=airflow
+2026-12-16 22:47:30,182 INFO w4 event=page day=2026-11-03 page=5 items=16 city=Quba run=airflow
+2026-12-16 22:47:30,199 INFO w4 event=bronze_write day=2026-11-03 page=5 path=bronze/2026-11-03/page_5.json items=16 bytes=1566 run=airflow
+2026-12-16 22:47:30,210 INFO w4 event=extract_done day=2026-11-03 pages_with_data=5 pages_requested=5 items=96 http_responses=5 network_errors=0 status_200=5 status_429=0 status_503=0 other_status=0 retries=0 max_sleep_s=0.000 run=airflow
+2026-12-16 22:47:30,211 INFO w4 event=task_done task=extract day=2026-11-03 path=/mnt/c/Users/Amin/Documents/Default Project/de-w4-M2026201161/data/bronze/2026-11-03 run=airflow
+2026-12-16 22:47:32,344 INFO w4 event=task_start task=transform day=2026-11-03 dag=week4_2026201161 bronze=/mnt/c/Users/Amin/Documents/Default Project/de-w4-M2026201161/data/bronze/2026-11-03 run=airflow
+2026-12-16 22:47:32,347 INFO w4 event=transform_start day=2026-11-03 run=airflow
+2026-12-16 22:47:32,439 INFO w4 event=bronze_read day=2026-11-03 pages=5 pages_with_items=5 rows=96 run=airflow
+2026-12-16 22:47:32,496 INFO w4 event=silver_validate day=2026-11-03 rows_in=96 rows_out=96 nulls_dropped=0 duplicates_dropped=0 invalid_dropped=0 sensors=4 hours_min=24 hours_max=24 run=airflow
+2026-12-16 22:47:32,606 INFO w4 event=silver_write day=2026-11-03 path=silver/day=2026-11-03/readings.parquet rows=96 sensors=4 columns=sensor,city,ts,temp_c,pm25,day bytes=2810 run=airflow
+2026-12-16 22:47:32,734 INFO w4 event=gold_write day=2026-11-03 path=gold/day=2026-11-03/sensor_daily.parquet rows=4 threshold=35.0 total_hours_pm25_gt_35=24 top_sensor=S74-1 top_hours=8 top_max_pm25=53.1 run=airflow
+2026-12-16 22:47:32,737 INFO w4 event=transform_done day=2026-11-03 silver_rows=96 gold_rows=4 run=airflow
+2026-12-16 22:47:32,740 INFO w4 event=task_done task=transform day=2026-11-03 path=/mnt/c/Users/Amin/Documents/Default Project/de-w4-M2026201161/data/gold/day=2026-11-03/sensor_daily.parquet run=airflow
+2026-12-16 22:47:35,659 INFO w4 event=task_start task=load day=2026-11-03 dag=week4_2026201161 gold=/mnt/c/Users/Amin/Documents/Default Project/de-w4-M2026201161/data/gold/day=2026-11-03/sensor_daily.parquet run=airflow
+2026-12-16 22:47:35,940 INFO w4 event=load_start day=2026-11-03 db=warehouse.duckdb rows_in=4 total_rows_before=8 day_rows_before=0 run=airflow
+2026-12-16 22:47:36,077 INFO w4 event=load_done day=2026-11-03 rows_in=4 inserted=4 updated=0 total_rows_before=8 total_rows_after=12 day_rows_before=0 day_rows_after=4 count_unchanged=false loaded_at=2026-12-16 22:47:35.942283 run=airflow
+2026-12-16 22:47:36,079 INFO w4 event=task_done task=load day=2026-11-03 total_rows=12 day_rows=4 count_unchanged=false run=airflow
+2026-12-16 22:47:40,068 INFO w4 event=task_start task=extract day=2026-11-04 dag=week4_2026201161 run=airflow
+2026-12-16 22:47:40,082 INFO w4 event=extract_start day=2026-11-04 api=http://localhost:8000/v1/readings per_page=20 max_tries=5 base_delay=1.00 factor=2.00 max_delay=30.0 jitter=1.0 timeout=10.0 run=airflow
+2026-12-16 22:47:40,085 INFO w4 event=attempt day=2026-11-04 page=1 attempt=1 max_tries=5 run=airflow
+2026-12-16 22:47:40,100 INFO w4 event=response day=2026-11-04 page=1 attempt=1 status=200 items=20 bytes=1946 run=airflow
+2026-12-16 22:47:40,102 INFO w4 event=page day=2026-11-04 page=1 items=20 city=Quba run=airflow
+2026-12-16 22:47:40,137 INFO w4 event=bronze_write day=2026-11-04 page=1 path=bronze/2026-11-04/page_1.json items=20 bytes=1946 run=airflow
+2026-12-16 22:47:40,141 INFO w4 event=attempt day=2026-11-04 page=2 attempt=1 max_tries=5 run=airflow
+2026-12-16 22:47:40,149 INFO w4 event=response day=2026-11-04 page=2 attempt=1 status=200 items=20 bytes=1954 run=airflow
+2026-12-16 22:47:40,153 INFO w4 event=page day=2026-11-04 page=2 items=20 city=Quba run=airflow
+2026-12-16 22:47:40,185 INFO w4 event=bronze_write day=2026-11-04 page=2 path=bronze/2026-11-04/page_2.json items=20 bytes=1954 run=airflow
+2026-12-16 22:47:40,188 INFO w4 event=attempt day=2026-11-04 page=3 attempt=1 max_tries=5 run=airflow
+2026-12-16 22:47:40,197 INFO w4 event=response day=2026-11-04 page=3 attempt=1 status=200 items=20 bytes=1946 run=airflow
+2026-12-16 22:47:40,200 INFO w4 event=page day=2026-11-04 page=3 items=20 city=Quba run=airflow
+2026-12-16 22:47:40,231 INFO w4 event=bronze_write day=2026-11-04 page=3 path=bronze/2026-11-04/page_3.json items=20 bytes=1946 run=airflow
+2026-12-16 22:47:40,233 INFO w4 event=attempt day=2026-11-04 page=4 attempt=1 max_tries=5 run=airflow
+2026-12-16 22:47:40,243 WARNING w4 event=response day=2026-11-04 page=4 attempt=1 status=503 retry_after=none bytes=367 run=airflow
+2026-12-16 22:47:40,250 WARNING w4 event=retry day=2026-11-04 page=4 attempt=1 status=503 retry_after=none backoff_s=1.000 jitter_s=0.692 sleep_s=1.692 run=airflow
+2026-12-16 22:47:41,949 INFO w4 event=attempt day=2026-11-04 page=4 attempt=2 max_tries=5 run=airflow
+2026-12-16 22:47:41,955 WARNING w4 event=response day=2026-11-04 page=4 attempt=2 status=429 retry_after=2.000 bytes=0 run=airflow
+2026-12-16 22:47:41,957 WARNING w4 event=retry day=2026-11-04 page=4 attempt=2 status=429 retry_after=2.000 backoff_s=2.000 jitter_s=0.193 sleep_s=2.193 run=airflow
+2026-12-16 22:47:44,152 INFO w4 event=attempt day=2026-11-04 page=4 attempt=3 max_tries=5 run=airflow
+2026-12-16 22:47:44,158 INFO w4 event=response day=2026-11-04 page=4 attempt=3 status=200 items=20 bytes=1947 run=airflow
+2026-12-16 22:47:44,160 INFO w4 event=page day=2026-11-04 page=4 items=20 city=Quba run=airflow
+2026-12-16 22:47:44,190 INFO w4 event=bronze_write day=2026-11-04 page=4 path=bronze/2026-11-04/page_4.json items=20 bytes=1947 run=airflow
+2026-12-16 22:47:44,193 INFO w4 event=attempt day=2026-11-04 page=5 attempt=1 max_tries=5 run=airflow
+2026-12-16 22:47:44,200 INFO w4 event=response day=2026-11-04 page=5 attempt=1 status=200 items=16 bytes=1568 run=airflow
+2026-12-16 22:47:44,202 INFO w4 event=page day=2026-11-04 page=5 items=16 city=Quba run=airflow
+2026-12-16 22:47:44,237 INFO w4 event=bronze_write day=2026-11-04 page=5 path=bronze/2026-11-04/page_5.json items=16 bytes=1568 run=airflow
+2026-12-16 22:47:44,265 INFO w4 event=extract_done day=2026-11-04 pages_with_data=5 pages_requested=5 items=96 http_responses=7 network_errors=0 status_200=5 status_429=1 status_503=1 other_status=0 retries=2 max_sleep_s=2.193 run=airflow
+2026-12-16 22:47:44,268 INFO w4 event=task_done task=extract day=2026-11-04 path=/mnt/c/Users/Amin/Documents/Default Project/de-w4-M2026201161/data/bronze/2026-11-04 run=airflow
+2026-12-16 22:47:47,549 INFO w4 event=task_start task=transform day=2026-11-04 dag=week4_2026201161 bronze=/mnt/c/Users/Amin/Documents/Default Project/de-w4-M2026201161/data/bronze/2026-11-04 run=airflow
+2026-12-16 22:47:47,552 INFO w4 event=transform_start day=2026-11-04 run=airflow
+2026-12-16 22:47:47,653 INFO w4 event=bronze_read day=2026-11-04 pages=5 pages_with_items=5 rows=96 run=airflow
+2026-12-16 22:47:47,687 INFO w4 event=silver_validate day=2026-11-04 rows_in=96 rows_out=96 nulls_dropped=0 duplicates_dropped=0 invalid_dropped=0 sensors=4 hours_min=24 hours_max=24 run=airflow
+2026-12-16 22:47:47,789 INFO w4 event=silver_write day=2026-11-04 path=silver/day=2026-11-04/readings.parquet rows=96 sensors=4 columns=sensor,city,ts,temp_c,pm25,day bytes=2820 run=airflow
+2026-12-16 22:47:47,908 INFO w4 event=gold_write day=2026-11-04 path=gold/day=2026-11-04/sensor_daily.parquet rows=4 threshold=35.0 total_hours_pm25_gt_35=14 top_sensor=S74-2 top_hours=6 top_max_pm25=56.4 run=airflow
+2026-12-16 22:47:47,911 INFO w4 event=transform_done day=2026-11-04 silver_rows=96 gold_rows=4 run=airflow
+2026-12-16 22:47:47,913 INFO w4 event=task_done task=transform day=2026-11-04 path=/mnt/c/Users/Amin/Documents/Default Project/de-w4-M2026201161/data/gold/day=2026-11-04/sensor_daily.parquet run=airflow
+2026-12-16 22:47:50,769 INFO w4 event=task_start task=load day=2026-11-04 dag=week4_2026201161 gold=/mnt/c/Users/Amin/Documents/Default Project/de-w4-M2026201161/data/gold/day=2026-11-04/sensor_daily.parquet run=airflow
+2026-12-16 22:47:51,035 INFO w4 event=load_start day=2026-11-04 db=warehouse.duckdb rows_in=4 total_rows_before=12 day_rows_before=0 run=airflow
+2026-12-16 22:47:51,205 INFO w4 event=load_done day=2026-11-04 rows_in=4 inserted=4 updated=0 total_rows_before=12 total_rows_after=16 day_rows_before=0 day_rows_after=4 count_unchanged=false loaded_at=2026-12-16 22:47:51.038492 run=airflow
+2026-12-16 22:47:51,210 INFO w4 event=task_done task=load day=2026-11-04 total_rows=16 day_rows=4 count_unchanged=false run=airflow
+2026-12-16 22:47:54,542 INFO w4 event=task_start task=extract day=2026-11-05 dag=week4_2026201161 run=airflow
+2026-12-16 22:47:54,554 INFO w4 event=extract_start day=2026-11-05 api=http://localhost:8000/v1/readings per_page=20 max_tries=5 base_delay=1.00 factor=2.00 max_delay=30.0 jitter=1.0 timeout=10.0 run=airflow
+2026-12-16 22:47:54,557 INFO w4 event=attempt day=2026-11-05 page=1 attempt=1 max_tries=5 run=airflow
+2026-12-16 22:47:54,565 WARNING w4 event=response day=2026-11-05 page=1 attempt=1 status=503 retry_after=none bytes=367 run=airflow
+2026-12-16 22:47:54,568 WARNING w4 event=retry day=2026-11-05 page=1 attempt=1 status=503 retry_after=none backoff_s=1.000 jitter_s=0.405 sleep_s=1.405 run=airflow
+2026-12-16 22:47:55,975 INFO w4 event=attempt day=2026-11-05 page=1 attempt=2 max_tries=5 run=airflow
+2026-12-16 22:47:55,984 INFO w4 event=response day=2026-11-05 page=1 attempt=2 status=200 items=20 bytes=1949 run=airflow
+2026-12-16 22:47:55,986 INFO w4 event=page day=2026-11-05 page=1 items=20 city=Quba run=airflow
+2026-12-16 22:47:56,013 INFO w4 event=bronze_write day=2026-11-05 page=1 path=bronze/2026-11-05/page_1.json items=20 bytes=1949 run=airflow
+2026-12-16 22:47:56,015 INFO w4 event=attempt day=2026-11-05 page=2 attempt=1 max_tries=5 run=airflow
+2026-12-16 22:47:56,020 WARNING w4 event=response day=2026-11-05 page=2 attempt=1 status=429 retry_after=2.000 bytes=0 run=airflow
+2026-12-16 22:47:56,021 WARNING w4 event=retry day=2026-11-05 page=2 attempt=1 status=429 retry_after=2.000 backoff_s=1.000 jitter_s=0.239 sleep_s=2.239 run=airflow
+2026-12-16 22:47:58,262 INFO w4 event=attempt day=2026-11-05 page=2 attempt=2 max_tries=5 run=airflow
+2026-12-16 22:47:58,273 INFO w4 event=response day=2026-11-05 page=2 attempt=2 status=200 items=20 bytes=1949 run=airflow
+2026-12-16 22:47:58,278 INFO w4 event=page day=2026-11-05 page=2 items=20 city=Quba run=airflow
+2026-12-16 22:47:58,321 INFO w4 event=bronze_write day=2026-11-05 page=2 path=bronze/2026-11-05/page_2.json items=20 bytes=1949 run=airflow
+2026-12-16 22:47:58,324 INFO w4 event=attempt day=2026-11-05 page=3 attempt=1 max_tries=5 run=airflow
+2026-12-16 22:47:58,328 INFO w4 event=response day=2026-11-05 page=3 attempt=1 status=200 items=20 bytes=1948 run=airflow
+2026-12-16 22:47:58,330 INFO w4 event=page day=2026-11-05 page=3 items=20 city=Quba run=airflow
+2026-12-16 22:47:58,359 INFO w4 event=bronze_write day=2026-11-05 page=3 path=bronze/2026-11-05/page_3.json items=20 bytes=1948 run=airflow
+2026-12-16 22:47:58,363 INFO w4 event=attempt day=2026-11-05 page=4 attempt=1 max_tries=5 run=airflow
+2026-12-16 22:47:58,371 INFO w4 event=response day=2026-11-05 page=4 attempt=1 status=200 items=20 bytes=1952 run=airflow
+2026-12-16 22:47:58,375 INFO w4 event=page day=2026-11-05 page=4 items=20 city=Quba run=airflow
+2026-12-16 22:47:58,416 INFO w4 event=bronze_write day=2026-11-05 page=4 path=bronze/2026-11-05/page_4.json items=20 bytes=1952 run=airflow
+2026-12-16 22:47:58,419 INFO w4 event=attempt day=2026-11-05 page=5 attempt=1 max_tries=5 run=airflow
+2026-12-16 22:47:58,432 INFO w4 event=response day=2026-11-05 page=5 attempt=1 status=200 items=16 bytes=1567 run=airflow
+2026-12-16 22:47:58,434 INFO w4 event=page day=2026-11-05 page=5 items=16 city=Quba run=airflow
+2026-12-16 22:47:58,480 INFO w4 event=bronze_write day=2026-11-05 page=5 path=bronze/2026-11-05/page_5.json items=16 bytes=1567 run=airflow
+2026-12-16 22:47:58,512 INFO w4 event=extract_done day=2026-11-05 pages_with_data=5 pages_requested=5 items=96 http_responses=7 network_errors=0 status_200=5 status_429=1 status_503=1 other_status=0 retries=2 max_sleep_s=2.239 run=airflow
+2026-12-16 22:47:58,514 INFO w4 event=task_done task=extract day=2026-11-05 path=/mnt/c/Users/Amin/Documents/Default Project/de-w4-M2026201161/data/bronze/2026-11-05 run=airflow
+2026-12-16 22:48:01,803 INFO w4 event=task_start task=transform day=2026-11-05 dag=week4_2026201161 bronze=/mnt/c/Users/Amin/Documents/Default Project/de-w4-M2026201161/data/bronze/2026-11-05 run=airflow
+2026-12-16 22:48:01,806 INFO w4 event=transform_start day=2026-11-05 run=airflow
+2026-12-16 22:48:01,893 INFO w4 event=bronze_read day=2026-11-05 pages=5 pages_with_items=5 rows=96 run=airflow
+2026-12-16 22:48:01,925 INFO w4 event=silver_validate day=2026-11-05 rows_in=96 rows_out=96 nulls_dropped=0 duplicates_dropped=0 invalid_dropped=0 sensors=4 hours_min=24 hours_max=24 run=airflow
+2026-12-16 22:48:02,093 INFO w4 event=silver_write day=2026-11-05 path=silver/day=2026-11-05/readings.parquet rows=96 sensors=4 columns=sensor,city,ts,temp_c,pm25,day bytes=2788 run=airflow
+2026-12-16 22:48:02,203 INFO w4 event=gold_write day=2026-11-05 path=gold/day=2026-11-05/sensor_daily.parquet rows=4 threshold=35.0 total_hours_pm25_gt_35=15 top_sensor=S74-4 top_hours=5 top_max_pm25=41.6 run=airflow
+2026-12-16 22:48:02,204 INFO w4 event=transform_done day=2026-11-05 silver_rows=96 gold_rows=4 run=airflow
+2026-12-16 22:48:02,206 INFO w4 event=task_done task=transform day=2026-11-05 path=/mnt/c/Users/Amin/Documents/Default Project/de-w4-M2026201161/data/gold/day=2026-11-05/sensor_daily.parquet run=airflow
+2026-12-16 22:48:05,491 INFO w4 event=task_start task=load day=2026-11-05 dag=week4_2026201161 gold=/mnt/c/Users/Amin/Documents/Default Project/de-w4-M2026201161/data/gold/day=2026-11-05/sensor_daily.parquet run=airflow
+2026-12-16 22:48:05,761 INFO w4 event=load_start day=2026-11-05 db=warehouse.duckdb rows_in=4 total_rows_before=16 day_rows_before=0 run=airflow
+2026-12-16 22:48:05,998 INFO w4 event=load_done day=2026-11-05 rows_in=4 inserted=4 updated=0 total_rows_before=16 total_rows_after=20 day_rows_before=0 day_rows_after=4 count_unchanged=false loaded_at=2026-12-16 22:48:05.762988 run=airflow
+2026-12-16 22:48:06,003 INFO w4 event=task_done task=load day=2026-11-05 total_rows=20 day_rows=4 count_unchanged=false run=airflow
+2026-12-16 22:48:10,047 INFO w4 event=task_start task=extract day=2026-11-06 dag=week4_2026201161 run=airflow
+2026-12-16 22:48:10,054 INFO w4 event=extract_start day=2026-11-06 api=http://localhost:8000/v1/readings per_page=20 max_tries=5 base_delay=1.00 factor=2.00 max_delay=30.0 jitter=1.0 timeout=10.0 run=airflow
+2026-12-16 22:48:10,059 INFO w4 event=attempt day=2026-11-06 page=1 attempt=1 max_tries=5 run=airflow
+2026-12-16 22:48:10,067 INFO w4 event=response day=2026-11-06 page=1 attempt=1 status=200 items=20 bytes=1952 run=airflow
+2026-12-16 22:48:10,069 INFO w4 event=page day=2026-11-06 page=1 items=20 city=Quba run=airflow
+2026-12-16 22:48:10,096 INFO w4 event=bronze_write day=2026-11-06 page=1 path=bronze/2026-11-06/page_1.json items=20 bytes=1952 run=airflow
+2026-12-16 22:48:10,099 INFO w4 event=attempt day=2026-11-06 page=2 attempt=1 max_tries=5 run=airflow
+2026-12-16 22:48:10,109 INFO w4 event=response day=2026-11-06 page=2 attempt=1 status=200 items=20 bytes=1947 run=airflow
+2026-12-16 22:48:10,112 INFO w4 event=page day=2026-11-06 page=2 items=20 city=Quba run=airflow
+2026-12-16 22:48:10,258 INFO w4 event=bronze_write day=2026-11-06 page=2 path=bronze/2026-11-06/page_2.json items=20 bytes=1947 run=airflow
+2026-12-16 22:48:10,262 INFO w4 event=attempt day=2026-11-06 page=3 attempt=1 max_tries=5 run=airflow
+2026-12-16 22:48:10,268 INFO w4 event=response day=2026-11-06 page=3 attempt=1 status=200 items=20 bytes=1951 run=airflow
+2026-12-16 22:48:10,270 INFO w4 event=page day=2026-11-06 page=3 items=20 city=Quba run=airflow
+2026-12-16 22:48:10,302 INFO w4 event=bronze_write day=2026-11-06 page=3 path=bronze/2026-11-06/page_3.json items=20 bytes=1951 run=airflow
+2026-12-16 22:48:10,308 INFO w4 event=attempt day=2026-11-06 page=4 attempt=1 max_tries=5 run=airflow
+2026-12-16 22:48:10,317 INFO w4 event=response day=2026-11-06 page=4 attempt=1 status=200 items=20 bytes=1948 run=airflow
+2026-12-16 22:48:10,319 INFO w4 event=page day=2026-11-06 page=4 items=20 city=Quba run=airflow
+2026-12-16 22:48:10,343 INFO w4 event=bronze_write day=2026-11-06 page=4 path=bronze/2026-11-06/page_4.json items=20 bytes=1948 run=airflow
+2026-12-16 22:48:10,345 INFO w4 event=attempt day=2026-11-06 page=5 attempt=1 max_tries=5 run=airflow
+2026-12-16 22:48:10,350 INFO w4 event=response day=2026-11-06 page=5 attempt=1 status=200 items=16 bytes=1569 run=airflow
+2026-12-16 22:48:10,352 INFO w4 event=page day=2026-11-06 page=5 items=16 city=Quba run=airflow
+2026-12-16 22:48:10,379 INFO w4 event=bronze_write day=2026-11-06 page=5 path=bronze/2026-11-06/page_5.json items=16 bytes=1569 run=airflow
+2026-12-16 22:48:10,399 INFO w4 event=extract_done day=2026-11-06 pages_with_data=5 pages_requested=5 items=96 http_responses=5 network_errors=0 status_200=5 status_429=0 status_503=0 other_status=0 retries=0 max_sleep_s=0.000 run=airflow
+2026-12-16 22:48:10,402 INFO w4 event=task_done task=extract day=2026-11-06 path=/mnt/c/Users/Amin/Documents/Default Project/de-w4-M2026201161/data/bronze/2026-11-06 run=airflow
+2026-12-16 22:48:12,618 INFO w4 event=task_start task=transform day=2026-11-06 dag=week4_2026201161 bronze=/mnt/c/Users/Amin/Documents/Default Project/de-w4-M2026201161/data/bronze/2026-11-06 run=airflow
+2026-12-16 22:48:12,620 INFO w4 event=transform_start day=2026-11-06 run=airflow
+2026-12-16 22:48:12,679 INFO w4 event=bronze_read day=2026-11-06 pages=5 pages_with_items=5 rows=96 run=airflow
+2026-12-16 22:48:12,710 INFO w4 event=silver_validate day=2026-11-06 rows_in=96 rows_out=96 nulls_dropped=0 duplicates_dropped=0 invalid_dropped=0 sensors=4 hours_min=24 hours_max=24 run=airflow
+2026-12-16 22:48:12,854 INFO w4 event=silver_write day=2026-11-06 path=silver/day=2026-11-06/readings.parquet rows=96 sensors=4 columns=sensor,city,ts,temp_c,pm25,day bytes=2787 run=airflow
+2026-12-16 22:48:13,045 INFO w4 event=gold_write day=2026-11-06 path=gold/day=2026-11-06/sensor_daily.parquet rows=4 threshold=35.0 total_hours_pm25_gt_35=19 top_sensor=S74-3 top_hours=6 top_max_pm25=41.1 run=airflow
+2026-12-16 22:48:13,047 INFO w4 event=transform_done day=2026-11-06 silver_rows=96 gold_rows=4 run=airflow
+2026-12-16 22:48:13,049 INFO w4 event=task_done task=transform day=2026-11-06 path=/mnt/c/Users/Amin/Documents/Default Project/de-w4-M2026201161/data/gold/day=2026-11-06/sensor_daily.parquet run=airflow
+2026-12-16 22:48:16,214 INFO w4 event=task_start task=load day=2026-11-06 dag=week4_2026201161 gold=/mnt/c/Users/Amin/Documents/Default Project/de-w4-M2026201161/data/gold/day=2026-11-06/sensor_daily.parquet run=airflow
+2026-12-16 22:48:16,434 INFO w4 event=load_start day=2026-11-06 db=warehouse.duckdb rows_in=4 total_rows_before=20 day_rows_before=0 run=airflow
+2026-12-16 22:48:16,643 INFO w4 event=load_done day=2026-11-06 rows_in=4 inserted=4 updated=0 total_rows_before=20 total_rows_after=24 day_rows_before=0 day_rows_after=4 count_unchanged=false loaded_at=2026-12-16 22:48:16.435749 run=airflow
+2026-12-16 22:48:16,648 INFO w4 event=task_done task=load day=2026-11-06 total_rows=24 day_rows=4 count_unchanged=false run=airflow
+2026-12-16 22:48:20,100 INFO w4 event=task_start task=extract day=2026-11-07 dag=week4_2026201161 run=airflow
+2026-12-16 22:48:20,110 INFO w4 event=extract_start day=2026-11-07 api=http://localhost:8000/v1/readings per_page=20 max_tries=5 base_delay=1.00 factor=2.00 max_delay=30.0 jitter=1.0 timeout=10.0 run=airflow
+2026-12-16 22:48:20,114 INFO w4 event=attempt day=2026-11-07 page=1 attempt=1 max_tries=5 run=airflow
+2026-12-16 22:48:20,126 WARNING w4 event=response day=2026-11-07 page=1 attempt=1 status=503 retry_after=none bytes=367 run=airflow
+2026-12-16 22:48:20,133 WARNING w4 event=retry day=2026-11-07 page=1 attempt=1 status=503 retry_after=none backoff_s=1.000 jitter_s=0.710 sleep_s=1.710 run=airflow
+2026-12-16 22:48:21,848 INFO w4 event=attempt day=2026-11-07 page=1 attempt=2 max_tries=5 run=airflow
+2026-12-16 22:48:21,853 INFO w4 event=response day=2026-11-07 page=1 attempt=2 status=200 items=20 bytes=1946 run=airflow
+2026-12-16 22:48:21,857 INFO w4 event=page day=2026-11-07 page=1 items=20 city=Quba run=airflow
+2026-12-16 22:48:21,892 INFO w4 event=bronze_write day=2026-11-07 page=1 path=bronze/2026-11-07/page_1.json items=20 bytes=1946 run=airflow
+2026-12-16 22:48:21,896 INFO w4 event=attempt day=2026-11-07 page=2 attempt=1 max_tries=5 run=airflow
+2026-12-16 22:48:21,901 INFO w4 event=response day=2026-11-07 page=2 attempt=1 status=200 items=20 bytes=1952 run=airflow
+2026-12-16 22:48:21,903 INFO w4 event=page day=2026-11-07 page=2 items=20 city=Quba run=airflow
+2026-12-16 22:48:21,933 INFO w4 event=bronze_write day=2026-11-07 page=2 path=bronze/2026-11-07/page_2.json items=20 bytes=1952 run=airflow
+2026-12-16 22:48:21,935 INFO w4 event=attempt day=2026-11-07 page=3 attempt=1 max_tries=5 run=airflow
+2026-12-16 22:48:21,942 INFO w4 event=response day=2026-11-07 page=3 attempt=1 status=200 items=20 bytes=1946 run=airflow
+2026-12-16 22:48:21,945 INFO w4 event=page day=2026-11-07 page=3 items=20 city=Quba run=airflow
+2026-12-16 22:48:21,982 INFO w4 event=bronze_write day=2026-11-07 page=3 path=bronze/2026-11-07/page_3.json items=20 bytes=1946 run=airflow
+2026-12-16 22:48:21,985 INFO w4 event=attempt day=2026-11-07 page=4 attempt=1 max_tries=5 run=airflow
+2026-12-16 22:48:21,994 WARNING w4 event=response day=2026-11-07 page=4 attempt=1 status=503 retry_after=none bytes=367 run=airflow
+2026-12-16 22:48:22,001 WARNING w4 event=retry day=2026-11-07 page=4 attempt=1 status=503 retry_after=none backoff_s=1.000 jitter_s=0.314 sleep_s=1.314 run=airflow
+2026-12-16 22:48:23,321 INFO w4 event=attempt day=2026-11-07 page=4 attempt=2 max_tries=5 run=airflow
+2026-12-16 22:48:23,330 INFO w4 event=response day=2026-11-07 page=4 attempt=2 status=200 items=20 bytes=1953 run=airflow
+2026-12-16 22:48:23,333 INFO w4 event=page day=2026-11-07 page=4 items=20 city=Quba run=airflow
+2026-12-16 22:48:23,370 INFO w4 event=bronze_write day=2026-11-07 page=4 path=bronze/2026-11-07/page_4.json items=20 bytes=1953 run=airflow
+2026-12-16 22:48:23,373 INFO w4 event=attempt day=2026-11-07 page=5 attempt=1 max_tries=5 run=airflow
+2026-12-16 22:48:23,380 INFO w4 event=response day=2026-11-07 page=5 attempt=1 status=200 items=16 bytes=1569 run=airflow
+2026-12-16 22:48:23,383 INFO w4 event=page day=2026-11-07 page=5 items=16 city=Quba run=airflow
+2026-12-16 22:48:23,427 INFO w4 event=bronze_write day=2026-11-07 page=5 path=bronze/2026-11-07/page_5.json items=16 bytes=1569 run=airflow
+2026-12-16 22:48:23,452 INFO w4 event=extract_done day=2026-11-07 pages_with_data=5 pages_requested=5 items=96 http_responses=7 network_errors=0 status_200=5 status_429=0 status_503=2 other_status=0 retries=2 max_sleep_s=1.710 run=airflow
+2026-12-16 22:48:23,456 INFO w4 event=task_done task=extract day=2026-11-07 path=/mnt/c/Users/Amin/Documents/Default Project/de-w4-M2026201161/data/bronze/2026-11-07 run=airflow
+2026-12-16 22:48:26,459 INFO w4 event=task_start task=transform day=2026-11-07 dag=week4_2026201161 bronze=/mnt/c/Users/Amin/Documents/Default Project/de-w4-M2026201161/data/bronze/2026-11-07 run=airflow
+2026-12-16 22:48:26,465 INFO w4 event=transform_start day=2026-11-07 run=airflow
+2026-12-16 22:48:26,581 INFO w4 event=bronze_read day=2026-11-07 pages=5 pages_with_items=5 rows=96 run=airflow
+2026-12-16 22:48:26,657 INFO w4 event=silver_validate day=2026-11-07 rows_in=96 rows_out=96 nulls_dropped=0 duplicates_dropped=0 invalid_dropped=0 sensors=4 hours_min=24 hours_max=24 run=airflow
+2026-12-16 22:48:26,796 INFO w4 event=silver_write day=2026-11-07 path=silver/day=2026-11-07/readings.parquet rows=96 sensors=4 columns=sensor,city,ts,temp_c,pm25,day bytes=2815 run=airflow
+2026-12-16 22:48:26,937 INFO w4 event=gold_write day=2026-11-07 path=gold/day=2026-11-07/sensor_daily.parquet rows=4 threshold=35.0 total_hours_pm25_gt_35=23 top_sensor=S74-3 top_hours=9 top_max_pm25=58.4 run=airflow
+2026-12-16 22:48:26,940 INFO w4 event=transform_done day=2026-11-07 silver_rows=96 gold_rows=4 run=airflow
+2026-12-16 22:48:26,944 INFO w4 event=task_done task=transform day=2026-11-07 path=/mnt/c/Users/Amin/Documents/Default Project/de-w4-M2026201161/data/gold/day=2026-11-07/sensor_daily.parquet run=airflow
+2026-12-16 22:48:30,264 INFO w4 event=task_start task=load day=2026-11-07 dag=week4_2026201161 gold=/mnt/c/Users/Amin/Documents/Default Project/de-w4-M2026201161/data/gold/day=2026-11-07/sensor_daily.parquet run=airflow
+2026-12-16 22:48:30,469 INFO w4 event=load_start day=2026-11-07 db=warehouse.duckdb rows_in=4 total_rows_before=24 day_rows_before=0 run=airflow
+2026-12-16 22:48:30,594 INFO w4 event=load_done day=2026-11-07 rows_in=4 inserted=4 updated=0 total_rows_before=24 total_rows_after=28 day_rows_before=0 day_rows_after=4 count_unchanged=false loaded_at=2026-12-16 22:48:30.470890 run=airflow
+2026-12-16 22:48:30,595 INFO w4 event=task_done task=load day=2026-11-07 total_rows=28 day_rows=4 count_unchanged=false run=airflow

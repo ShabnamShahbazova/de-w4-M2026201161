@@ -1,0 +1,23 @@
+=== Həftə tapşırığı — addım: 10_git_log ===
+student : Şəbnəm Şahbazova  |  ID: 2026201161  |  qrup: 656TR1
+whoami  : enleul001\amin
+date    : 2026-12-17 09:35:07 +04:00
+os      : nt  python: 3.12.10
+------------------------------------------------------------------------------
+# Git tarixçəsi: mərhələli commit-lər (extract → retry → transform → load → idempotency → DAG)
+PS> git log --oneline
+f747a2c feat(discover): API kəşf skripti — status paylanması, Retry-After və səhifələr
+c84ff8d fix(airflow): DAG planlama pəncərəsini end_date=2026-11-08 ilə məhdudlaşdır
+7f67977 feat(report): log statistikası, gold hesabatı, tenacity müqayisəsi və capture alətləri
+1d64b2e feat(airflow): week4_2026201161 DAG — extract → transform → load, ds, retries
+9082bc0 feat(idempotency): eyni günü iki dəfə işə salma sübutu və append nəzarəti
+e66d1eb feat(load): DuckDB-də (sensor, day) açarı ilə idempotent upsert və pipeline CLI
+4d9702d feat(transform): bronze → silver Parquet (düzgün tiplər) və gold aqreqatları
+bbc4603 feat(retry): 429/503 üçün eksponensial backoff + jitter və Retry-After
+79b90d9 feat(extract): səhifələmə generatoru, timeout və bronze xam JSON
+6495f9c chore: repo skeleti, .gitignore, requirements, mock API, config və logging
+
+PS> git status --short
+?? logs/
+?? out/
+?? screenshots/

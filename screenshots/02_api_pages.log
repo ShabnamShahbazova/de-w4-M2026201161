@@ -1,0 +1,19 @@
+=== Həftə tapşırığı — addım: 02_api_pages ===
+student : Şəbnəm Şahbazova  |  ID: 2026201161  |  qrup: 656TR1
+whoami  : enleul001\amin
+date    : 2026-12-16 22:43:33 +04:00
+os      : nt  python: 3.12.10
+------------------------------------------------------------------------------
+# API kəşfi: status paylanması, Retry-After və günün səhifələri (per_page=20)
+PS> python src/discover.py 2026-11-03
+=== API KƏŞFİ: http://localhost:8000/v1/readings ===
+date=2026-11-03  per_page=20  |  40 sorğu (page=1)
+Status kodları: 200: 33, 429: 1, 503: 6
+Retry-After başlığı: 2 san × 1
+Səhifələr:
+  page=1: items=20  ilk=2026-11-03T00:00:00  son=2026-11-03T19:00:00
+  page=2: items=20  ilk=2026-11-03T20:00:00  son=2026-11-03T15:00:00
+  page=3: items=20  ilk=2026-11-03T16:00:00  son=2026-11-03T11:00:00
+  page=4: items=20  ilk=2026-11-03T12:00:00  son=2026-11-03T07:00:00
+  page=5: items=16  ilk=2026-11-03T08:00:00  son=2026-11-03T23:00:00
+Nəticə: 1 gün = 96 sətir; per_page=20 ilə 5 səhifə (son səhifədə 16 sətir) · şəhər=Quba

@@ -1,0 +1,106 @@
+{
+  "threshold_pm25": 35.0,
+  "total_rows": 28,
+  "distinct_days": 7,
+  "distinct_sensors": 4,
+  "total_hours_pm25_gt_35": 130,
+  "top_sensor_day": {
+    "sensor": "S74-3",
+    "day": "2026-11-07",
+    "city": "Quba",
+    "avg_temp_c": 11.28,
+    "max_pm25": 58.4,
+    "hours_pm25_gt_35": 9,
+    "readings": 24,
+    "loaded_at": "2026-12-16 22:48:30.470890"
+  },
+  "top_sensor_overall": {
+    "sensor": "S74-4",
+    "city": "Quba",
+    "days": 7,
+    "hours_pm25_gt_35": 34,
+    "max_pm25": 58.5,
+    "sum_avg_temp_c": 85.89999999999999,
+    "avg_temp_c": 12.27
+  },
+  "top_day": {
+    "day": "2026-11-03",
+    "hours_pm25_gt_35": 24,
+    "max_pm25": 53.1
+  },
+  "per_sensor": [
+    {
+      "sensor": "S74-4",
+      "city": "Quba",
+      "days": 7,
+      "hours_pm25_gt_35": 34,
+      "max_pm25": 58.5,
+      "sum_avg_temp_c": 85.89999999999999,
+      "avg_temp_c": 12.27
+    },
+    {
+      "sensor": "S74-3",
+      "city": "Quba",
+      "days": 7,
+      "hours_pm25_gt_35": 33,
+      "max_pm25": 58.4,
+      "sum_avg_temp_c": 82.12,
+      "avg_temp_c": 11.73
+    },
+    {
+      "sensor": "S74-1",
+      "city": "Quba",
+      "days": 7,
+      "hours_pm25_gt_35": 32,
+      "max_pm25": 58.2,
+      "sum_avg_temp_c": 87.16000000000001,
+      "avg_temp_c": 12.45
+    },
+    {
+      "sensor": "S74-2",
+      "city": "Quba",
+      "days": 7,
+      "hours_pm25_gt_35": 31,
+      "max_pm25": 56.4,
+      "sum_avg_temp_c": 85.75,
+      "avg_temp_c": 12.25
+    }
+  ],
+  "per_day": [
+    {
+      "day": "2026-11-01",
+      "hours_pm25_gt_35": 18,
+      "max_pm25": 58.2
+    },
+    {
+      "day": "2026-11-02",
+      "hours_pm25_gt_35": 17,
+      "max_pm25": 57.6
+    },
+    {
+      "day": "2026-11-03",
+      "hours_pm25_gt_35": 24,
+      "max_pm25": 53.1
+    },
+    {
+      "day": "2026-11-04",
+      "hours_pm25_gt_35": 14,
+      "max_pm25": 56.4
+    },
+    {
+      "day": "2026-11-05",
+      "hours_pm25_gt_35": 15,
+      "max_pm25": 52.2
+    },
+    {
+      "day": "2026-11-06",
+      "hours_pm25_gt_35": 19,
+      "max_pm25": 58.5
+    },
+    {
+      "day": "2026-11-07",
+      "hours_pm25_gt_35": 23,
+      "max_pm25": 58.4
+    }
+  ]
+}

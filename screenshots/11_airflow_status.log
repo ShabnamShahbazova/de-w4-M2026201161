@@ -1,0 +1,31 @@
+=== Həftə tapşırığı — addım: 11_airflow_status ===
+student : Şəbnəm Şahbazova  |  ID: 2026201161  |  qrup: 656TR1
+whoami  : enleul001\amin
+date    : 2026-12-17 09:35:11 +04:00
+os      : nt  python: 3.12.10
+------------------------------------------------------------------------------
+# Airflow (WSL): week4_2026201161 — 7 backfill run, 21 task, hamısı success
+PS> wsl -d Ubuntu -e bash "/mnt/c/Users/Amin/AppData/Local/Temp/opencode/w4/wsl_status_shot.sh"
+=== Airflow 3.4.1 — WSL Ubuntu — DAG: week4_2026201161 ===
+DAG week4_2026201161 | is_paused=0
+RUNLAR (logical_date | state | run_type | run_id):
+  2026-11-01  success  backfill  backfill__2026-11-01T00:00:00+00:00
+  2026-11-02  success  backfill  backfill__2026-11-02T00:00:00+00:00
+  2026-11-03  success  backfill  backfill__2026-11-03T00:00:00+00:00
+  2026-11-04  success  backfill  backfill__2026-11-04T00:00:00+00:00
+  2026-11-05  success  backfill  backfill__2026-11-05T00:00:00+00:00
+  2026-11-06  success  backfill  backfill__2026-11-06T00:00:00+00:00
+  2026-11-07  success  backfill  backfill__2026-11-07T00:00:00+00:00
+TASK INSTANCES:
+  state=success  say=21
+BACKFILL:
+  id=1  2026-11-01 .. 2026-11-07  completed_at=2026-12-16 18:48:40.724291
+DUCKDB gold_sensor_daily:
+  2026-11-01  sensor=4  saat_pm25>35=18
+  2026-11-02  sensor=4  saat_pm25>35=17
+  2026-11-03  sensor=4  saat_pm25>35=24
+  2026-11-04  sensor=4  saat_pm25>35=14
+  2026-11-05  sensor=4  saat_pm25>35=15
+  2026-11-06  sensor=4  saat_pm25>35=19
+  2026-11-07  sensor=4  saat_pm25>35=23
+CƏMİ: (28, 7, 4) | ən çox: S74-3 2026-11-07 9 saat

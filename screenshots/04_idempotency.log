@@ -1,0 +1,34 @@
+=== Həftə tapşırığı — addım: 04_idempotency ===
+student : Şəbnəm Şahbazova  |  ID: 2026201161  |  qrup: 656TR1
+whoami  : enleul001\amin
+date    : 2026-12-16 22:45:36 +04:00
+os      : nt  python: 3.12.10
+------------------------------------------------------------------------------
+# İdempotentlik sübutu: eyni gün (2026-11-01) iki dəfə → COUNT(*) dəyişmir
+PS> python src/idempotency_demo.py | Select-Object -Last 22
+2026-12-16 22:46:13,574 INFO w4 event=silver_validate day=2026-11-01 rows_in=96 rows_out=96 nulls_dropped=0 duplicates_dropped=0 invalid_dropped=0 sensors=4 hours_min=24 hours_max=24 run=idem
+2026-12-16 22:46:13,584 INFO w4 event=silver_write day=2026-11-01 path=silver/day=2026-11-01/readings.parquet rows=96 sensors=4 columns=sensor,city,ts,temp_c,pm25,day bytes=2827 run=idem
+2026-12-16 22:46:13,591 INFO w4 event=gold_write day=2026-11-01 path=gold/day=2026-11-01/sensor_daily.parquet rows=4 threshold=35.0 total_hours_pm25_gt_35=18 top_sensor=S74-1 top_hours=7 top_max_pm25=58.2 run=idem
+2026-12-16 22:46:13,591 INFO w4 event=transform_done day=2026-11-01 silver_rows=96 gold_rows=4 run=idem
+2026-12-16 22:46:13,627 INFO w4 event=load_start day=2026-11-01 db=warehouse.duckdb rows_in=4 total_rows_before=4 day_rows_before=4 run=idem
+2026-12-16 22:46:13,685 INFO w4 event=load_done day=2026-11-01 rows_in=4 inserted=0 updated=4 total_rows_before=4 total_rows_after=4 day_rows_before=4 day_rows_after=4 count_unchanged=true loaded_at=2026-12-16 22:46:13.630070 run=idem
+2026-12-16 22:46:13,685 INFO w4 event=run_done day=2026-11-01 run=idem bronze=bronze/2026-11-01 gold=gold/day=2026-11-01/sensor_daily.parquet total_rows=4 day_rows=4 count_unchanged=true
+2026-12-16 22:46:13,764 INFO w4 event=idem_result day=2026-11-01 run1_total=4 run2_total=4 run1_day=4 run2_day=4 count_unchanged=true loaded_at_refreshed=true append_control_rows=8 run=idem
+
+=== İDEMPOTENTLİK SÜBUTU (gold_sensor_daily) ===
+Gün: 2026-11-01   açar: (sensor, day)   üsul: INSERT ... ON CONFLICT DO UPDATE
+                              1-ci run      2-ci run
+inserted                             4             0
+updated                              0             4
+gün üzrə sətir (COUNT)               4             4
+ümumi sətir (COUNT)                  4             4
+loaded_at                     2026-12-16 22:46:03.124313
+                              2026-12-16 22:46:13.630070
+checksum (avg,max,hours)  (46.45, 188.1, 18)
+COUNT(*) dəyişmədi: True | loaded_at yeniləndi: True
+Nəzarət (adi INSERT INTO, 2 dəfə): 4 sətir → 8 sətir (+4 dublikat)
+Yazıldı: out/idempotency.json
+
+PS> python -c "import duckdb; con=duckdb.connect('data/warehouse.duckdb', read_only=True); print('umumi COUNT(*) =', con.execute('SELECT COUNT(*) FROM gold_sensor_daily').fetchone()[0]); print('2026-11-01 COUNT(*) =', con.execute('SELECT COUNT(*) FROM gold_sensor_daily WHERE day = ?', ['2026-11-01']).fetchone()[0])"
+umumi COUNT(*) = 4
+2026-11-01 COUNT(*) = 4
