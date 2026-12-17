@@ -1,6 +1,6 @@
 === Həftə tapşırığı — addım: 07_log_stats ===
 student : Şəbnəm Şahbazova  |  ID: 2026201161  |  qrup: 656TR1
-whoami  : enleul001\amin
+whoami  : desktop\sebnem
 date    : 2026-12-17 09:34:14 +04:00
 os      : nt  python: 3.12.10
 ------------------------------------------------------------------------------
@@ -36,4 +36,4 @@ Run etiketinə görə:
 
 Ən uzun gözləmə detalı: sətir 64 · 2026-11-01 səhifə 5 · cəhd 3 · status 503 · retry_after=none · backoff=4.000 · jitter=0.706 · sleep=4.706 san
 
-Yazıldı: C:\Users\Amin\Documents\Default Project\de-w4-M2026201161\out\log_stats.json
+Yazıldı: C:\Users\sebnem\Documents\Default Project\de-w4-M2026201161\out\log_stats.json
