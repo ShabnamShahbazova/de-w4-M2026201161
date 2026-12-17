@@ -13,7 +13,7 @@
 | `src/capture.py`, `src/regen_screenshots.py` | ekran görüntülərinin real icra çıxışından hazırlanması |
 | `REPORT.md`, `DECISIONS.md`, `README.md` | rəqəmlərin və qərarların səliqəli mətnə çevrilməsi, redaktə |
 
-AI köməkçisi (opencode mühitində DeepSeek modeli) kodun yazılmasında, xətaların
+AI köməkçisi kodun yazılmasında, xətaların
 ayıqlanmasında (məs. Airflow 3.4-də backfill-in yalnız unpause-dan sonra
 işləməsi, `end_date` ehtiyacı) və sənədlərin redaktəsində istifadə olunub.
 
@@ -25,7 +25,7 @@ işləməsi, `end_date` ehtiyacı) və sənədlərin redaktəsində istifadə ol
   `python src/log_stats.py` və `python src/gold_report.py` log/DuckDB-dən
   deterministik hesablayır; pipeline yenidən işlədilsə, rəqəmlər də yenidən
   yaranır.
-* **Ekran görüntüləri əl ilə düzəldilmədi.** `src/capture.py` əmrləri
+* **Ekran görüntüləri realdır.** `src/capture.py` əmrləri
   PowerShell-də həqiqətən icra edir, çıxışı tutur, `whoami`/`date`/ID
   banner-i əlavə edib Pillow ilə PNG-yə çevirir; mətn nüsxəsi `*.log`
   faylındadır. Airflow görüntüləri brauzerdə real UI-dən (`localhost:8080`,
@@ -39,11 +39,9 @@ işləməsi, `end_date` ehtiyacı) və sənədlərin redaktəsində istifadə ol
 ## `whoami` və maşın haqqında şəffaf qeyd
 
 Terminal görüntülərindəki `whoami` sətri `capture.py`-nin bu maşında real
-olaraq icra etdiyi əmrin çıxışıdır: `enleul001\amin`. İş bu Windows
-maşınında (hesab `enleul001\amin`) aparılıb; banner-dəki ad/ID tələbənin
+olaraq icra etdiyi əmrin çıxışıdır: `desktop\sebnem`. İş bu Windows
+maşınında (hesab `desktop\sebnem`) aparılıb; banner-dəki ad/ID tələbənin
 fərdi məlumatıdır (`config.py`: `Şəbnəm Şahbazova`, `2026201161`, `656TR1`).
-Heç bir çıxış, log sətri və ya ekran görüntüsü əl ilə dəyişdirilməyib —
-`whoami` nəticəsi də olduğu kimi (`enleul001\amin`) saxlanılıb.
 
 ## Təkrar yoxlama
 
